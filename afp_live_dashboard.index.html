@@ -1,0 +1,3386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art for People · Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F2EDE4;--ink:#2D0F1A;--terracotta:#5C1A2E;--sage:#4A6741;--gold:#B8863C;--blush:#E8D5C0;--border:#D4C8B8;--light:#FAF7F2;--lari:#4A6741;--nika:#9B5B2A;--silvania:#B8863C;--tamires:#5C1A2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+header{background:#3D0E1C;color:var(--cream);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--terracotta);position:sticky;top:0;z-index:100}
+header h1{font-family:'Playfair Display',serif;font-size:1.35rem}
+.hright{display:flex;align-items:center;gap:12px}
+.lupd{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--blush);opacity:.6}
+.btn-ref{padding:6px 14px;background:transparent;border:1px solid var(--blush);color:var(--blush);border-radius:2px;cursor:pointer;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;transition:all .15s}
+.btn-ref:hover{background:var(--blush);color:var(--ink)}
+.btn-ref.spin{opacity:.5;pointer-events:none}
+.cog{background:transparent;border:1px solid #444;border-radius:2px;color:#888;padding:5px 9px;cursor:pointer;font-size:.85rem;transition:all .15s}
+.cog:hover{border-color:var(--blush);color:var(--blush)}
+.tabs{background:var(--ink);display:flex;padding:0 28px;border-bottom:1px solid #2a2a2a}
+.tab{padding:10px 16px;font-size:.7rem;font-family:'DM Mono',monospace;letter-spacing:.08em;color:#555;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;text-transform:uppercase}
+.tab:hover{color:#999}
+.tab.active{color:var(--terracotta);border-bottom-color:var(--terracotta)}
+.sbar{background:var(--light);border-bottom:1px solid var(--border);padding:7px 28px;display:flex;gap:20px;font-family:'DM Mono',monospace;font-size:.6rem;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+.ok{background:var(--sage)}.err{background:var(--terracotta)}
+.loading{background:var(--gold);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+main{padding:24px 28px;max-width:1380px;margin:0 auto}
+.section{display:none}.section.active{display:block}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.card{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:16px 20px}
+.card.dk{background:var(--ink);border-color:var(--ink)}
+.cl{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-bottom:5px}
+.card.dk .cl{color:var(--blush);opacity:.5}
+.cv{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700}
+.card.dk .cv{color:var(--cream)}
+.cs{font-size:.68rem;color:#999;margin-top:2px;font-family:'DM Mono',monospace}
+.card.dk .cs{color:var(--blush);opacity:.4}
+.panel{background:var(--light);border:1px solid var(--border);border-radius:4px;margin-bottom:18px;overflow:hidden}
+.ph{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--cream)}
+.pt{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#666}
+.pb{padding:18px}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:#aaa;text-align:left;padding:7px 11px;border-bottom:1.5px solid var(--border)}
+td{padding:8px 11px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--cream)}
+.tr{text-align:right}.mono{font-family:'DM Mono',monospace}.fw{font-weight:600}
+.badge{display:inline-block;padding:2px 7px;border-radius:2px;font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.bg{background:#D4EDD8;color:#2D5A27}.bb{background:#E8D5C0;color:#5C1A2E}.by{background:#FDF3DC;color:#7A5000}.br{background:#FDDEDE;color:#900}.bx{background:#eee;color:#666}
+.pw{margin-bottom:10px}
+.plbl{display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:3px}
+.pbar{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.pfill{height:100%;border-radius:3px;transition:width .5s}
+.empty{text-align:center;padding:36px;color:#bbb;font-family:'DM Mono',monospace;font-size:.7rem}
+.sk{background:linear-gradient(90deg,var(--border) 25%,#e8e0d0 50%,var(--border) 75%);background-size:200%;animation:sh 1.5s infinite;border-radius:3px}
+@keyframes sh{0%{background-position:200%}100%{background-position:-200%}}
+.frow{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0;align-items:center}
+.fp{padding:4px 12px;border:1.5px solid var(--border);border-radius:20px;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.06em;cursor:pointer;background:var(--light);color:#888;transition:all .12s;text-transform:uppercase}
+.fp:hover{border-color:var(--ink);color:var(--ink)}
+.fp.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.si{padding:6px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem;background:white;outline:none;margin-left:auto;width:170px}
+.si:focus{border-color:var(--terracotta)}
+.setup-banner{background:var(--ink);color:var(--cream);border-radius:4px;padding:24px 28px;margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.setup-banner h2{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px}
+.setup-banner p{font-size:.75rem;color:var(--blush);opacity:.7;line-height:1.5;margin-bottom:12px}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:.75rem;margin-bottom:8px;color:var(--cream)}
+.step-n{background:var(--terracotta);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.step code{background:#333;padding:1px 5px;border-radius:2px;font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gold)}
+.mbg{display:none;position:fixed;inset:0;background:rgba(26,18,8,.65);z-index:500;align-items:center;justify-content:center}
+.mbg.open{display:flex}
+.modal{background:var(--cream);border-radius:4px;padding:28px;width:500px;max-width:95vw;border:1px solid var(--border)}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:8px}
+.modal .mp{font-size:.75rem;color:#888;margin-bottom:16px;line-height:1.5}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:3px}
+.fg input,.fg textarea{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--terracotta)}
+.mf{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.btp{padding:8px 20px;background:var(--terracotta);color:white;border:none;border-radius:3px;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.btp:hover{background:#B35530}
+.bto{padding:8px 20px;background:transparent;color:var(--terracotta);border:1.5px solid var(--terracotta);border-radius:3px;font-family:'DM Mono',monospace;font-size:.68rem;text-transform:uppercase;cursor:pointer}
+.tc{font-size:.6rem;font-family:'DM Mono',monospace;padding:1px 5px;border-radius:2px;background:#eee;color:#555}
+.tc-aq{background:#EBF2EC;color:var(--lari)}.tc-gu{background:#FAF0EC;color:var(--nika)}.tc-pi{background:#FBF7EE;color:var(--silvania)}.tc-cl{background:#F3F1F9;color:var(--tamires)}
+.vr{color:#C00;font-weight:600}.vo{color:var(--terracotta);font-weight:600}
+
+.ag-day{background:var(--light);border:1px solid var(--border);border-radius:3px;min-height:68px;padding:5px 7px;cursor:pointer;transition:all .12s;position:relative}
+.ag-day:hover{border-color:var(--terracotta);background:var(--cream)}
+.ag-day.tem-aula{border-color:var(--sage);background:#F0F5F0}
+.ag-day.hoje{border-color:var(--terracotta)!important;background:#FDF8F5}
+.ag-day.outro-mes{opacity:.3;cursor:default;pointer-events:none}
+.ag-day-num{font-family:'DM Mono',monospace;font-size:.65rem;color:#888;margin-bottom:3px}
+.ag-day.hoje .ag-day-num{color:var(--terracotta);font-weight:700}
+.ag-aula-chip{font-size:.58rem;font-family:'DM Mono',monospace;padding:2px 5px;border-radius:2px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pres-chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1.5px solid var(--border);border-radius:3px;cursor:pointer;transition:all .1s;font-size:.72rem;background:white}
+.pres-chip.presente{border-color:var(--sage);background:#EBF3EC;color:var(--sage)}
+.pres-chip input{accent-color:var(--sage)}
+
+
+@media print {
+  body { background: white !important; }
+  header, .tabs, .sbar, .btn-ref, .cog, .bto, .btp, .fp,
+  #tab-cobrancas, #tab-clientes, #tab-lancamentos, #tab-repasses,
+  #tab-agenda, #tab-galeria, #tab-home { display: none !important; }
+  #print-area { display: block !important; }
+  .print-page { page-break-after: always; }
+  .print-page:last-child { page-break-after: avoid; }
+}
+#print-area { display: none; }
+.print-header { border-bottom: 2px solid #1A1208; padding-bottom: 12px; margin-bottom: 20px; }
+.print-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: #1A1208; }
+.print-sub { font-size: .75rem; color: #888; font-family: 'DM Mono', monospace; margin-top: 2px; }
+.print-section { margin-bottom: 16px; }
+.print-label { font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: #888; margin-bottom: 3px; }
+.print-value { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+.print-table { width: 100%; border-collapse: collapse; font-size: .75rem; margin-top: 8px; }
+.print-table th { font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .08em; text-transform: uppercase; color: #888; padding: 6px 8px; border-bottom: 1.5px solid #D8CFC0; text-align: left; }
+.print-table td { padding: 7px 8px; border-bottom: 1px solid #E8E0D0; }
+.print-table tr:last-child td { border-bottom: none; }
+.print-total-row { background: #F5F0E8; font-weight: 700; }
+.print-stamp { margin-top: 24px; padding-top: 12px; border-top: 1px solid #D8CFC0; font-size: .68rem; color: #aaa; font-family: 'DM Mono', monospace; }
+
+.hint{background:#FFF8EE;border:1px solid var(--gold);border-radius:3px;padding:12px;font-size:.72rem;line-height:1.7;color:#7a5c00;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="Art for People" style="height:44px;width:auto;object-fit:contain">
+  <div class="hright">
+    <span class="lupd" id="lupd">nunca atualizado</span>
+    <button class="btn-ref" id="btnref" onclick="loadAll()">↻ Atualizar</button>
+    <button class="cog" onclick="openCfg()" title="Configurar">⚙</button>
+  </div>
+</header>
+<div class="tabs">
+  <div class="tab active" onclick="sw('home')">Início</div>
+  <div class="tab" onclick="sw('cobrancas')">Cobranças</div>
+  <div class="tab" onclick="sw('clientes')">Clientes</div>
+  <div class="tab" onclick="sw('lancamentos')">Lançamentos</div>
+  <div class="tab" onclick="sw('repasses')">Repasses</div>
+  <div class="tab" onclick="sw('agenda')">Agenda</div>
+  <div class="tab" onclick="sw('galeria')">Galeria</div>
+  <div class="tab" onclick="sw('estoque')">Estoque</div>
+  <div class="tab" onclick="openForm()" style="margin-left:auto;color:var(--gold);border-bottom-color:transparent">＋ Lançamento</div>
+</div>
+<div class="sbar">
+  <span><span class="dot" id="d-api"></span><span id="s-api">API: aguardando configuração</span></span>
+  <span><span class="dot" id="d-sh"></span><span id="s-sh">Sheets: aguardando configuração</span></span>
+</div>
+<main>
+
+<!-- ── ABA HOME ───────────────────────────────────────── -->
+<div class="section active" id="tab-home">
+
+  <!-- Repasses do mês vigente -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.1rem" id="home-mes-titulo">Repasses de —</h2>
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;color:#888;margin-top:2px">mês vigente · atualizado em tempo real</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="bto" onclick="sw('repasses')" style="font-size:.62rem;padding:5px 12px">Ver histórico completo →</button>
+    </div>
+  </div>
+
+  <div class="g4" id="home-rep-cards" style="margin-bottom:16px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px" id="home-fac-blocks"></div>
+
+  <!-- Calendário semanal -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.1rem" id="home-cal-titulo">Semana atual</h2>
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;color:#888;margin-top:2px">clique em um dia para registrar aula</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-ref" onclick="semAnterior()" style="padding:5px 11px">‹</button>
+      <button class="btn-ref" onclick="semProxima()" style="padding:5px 11px">›</button>
+      <button class="bto" onclick="openTurmas()" style="font-size:.62rem;padding:5px 12px">⚙ Turmas</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px" id="home-semana"></div>
+
+  <!-- Aulas desta semana -->
+  <div class="panel">
+    <div class="ph"><span class="pt" id="home-aulas-titulo">Aulas desta semana</span></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Dia</th><th>Turma</th><th>Facilitadora</th>
+        <th class="tr">Horas</th><th class="tr">R$/h</th><th class="tr">Total</th>
+        <th>Presenças</th><th></th>
+      </tr></thead>
+      <tbody id="home-aulas-lista"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-cobrancas">
+  <div id="cobr-setup"></div>
+  <div class="g4" id="cobr-cards">
+    <div class="card dk"><div class="cl">Total cobrado</div><div class="cv sk" style="height:32px;width:110px;margin-top:4px"></div></div>
+    <div class="card"><div class="cl">Recebido</div><div class="cv sk" style="height:32px;width:90px;margin-top:4px"></div></div>
+    <div class="card"><div class="cl">Pendente</div><div class="cv sk" style="height:32px;width:90px;margin-top:4px"></div></div>
+    <div class="card"><div class="cl">Vencido</div><div class="cv sk" style="height:32px;width:70px;margin-top:4px"></div></div>
+  </div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">Pendentes & Vencidos</span><span id="cpcount" style="font-family:'DM Mono',monospace;font-size:.6rem;color:var(--terracotta)"></span></div>
+      <div style="overflow:auto;max-height:300px">
+        <table><thead><tr><th>Aluno</th><th>Descrição</th><th class="tr">Valor</th><th>Vencimento</th><th>Status</th></tr></thead>
+        <tbody id="cpend"></tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">Por turma</span></div>
+      <div class="pb" id="cturma"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span class="pt">Todas as cobranças</span></div>
+    <div class="frow">
+      <div class="fp active" onclick="fc(this,'all')">Todas</div>
+      <div class="fp" onclick="fc(this,'Recebida')">Recebidas</div>
+      <div class="fp" onclick="fc(this,'Confirmada')">Confirmadas</div>
+      <div class="fp" onclick="fc(this,'pendente')">Pendentes</div>
+      <div class="fp" onclick="fc(this,'Vencida')">Vencidas</div>
+      <input class="si" placeholder="Buscar nome..." oninput="scbr(this.value)">
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Aluno</th><th>Descrição</th><th>Turma</th><th>Forma</th><th>Vencimento</th><th>Pgto</th><th class="tr">Valor</th><th class="tr">Líquido</th><th>Situação</th></tr></thead>
+      <tbody id="ctable"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-clientes">
+  <div class="g3" id="cli-cards">
+    <div class="card dk"><div class="cl">Total clientes</div><div class="cv sk" style="height:32px;width:60px;margin-top:4px"></div></div>
+    <div class="card"><div class="cl">Com valor pendente</div><div class="cv sk" style="height:32px;width:80px;margin-top:4px"></div></div>
+    <div class="card"><div class="cl">Com valor vencido</div><div class="cv sk" style="height:32px;width:80px;margin-top:4px"></div></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span class="pt">Clientes</span></div>
+    <div class="frow"><input class="si" style="margin-left:0" placeholder="Buscar nome..." oninput="scli(this.value)"></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Nome</th><th class="tr">Pago</th><th class="tr">A vencer</th><th class="tr">Vencido</th></tr></thead>
+      <tbody id="clitable"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-lancamentos">
+  <div class="g4" id="lsum"></div>
+  <div class="panel">
+    <div class="ph"><span class="pt">Lançamentos — Google Sheets</span><span style="font-family:'DM Mono',monospace;font-size:.6rem;color:#888">via Apps Script</span></div>
+    <div class="frow">
+      <div class="fp active" onclick="fl(this,'all')">Todos</div>
+      <div class="fp" onclick="fl(this,'set/25')">Set</div>
+      <div class="fp" onclick="fl(this,'out/25')">Out</div>
+      <div class="fp" onclick="fl(this,'nov/25')">Nov</div>
+      <div class="fp" onclick="fl(this,'dez/25')">Dez</div>
+      <div class="fp" onclick="fl(this,'jan/26')">Jan</div>
+      <div class="fp" onclick="fl(this,'fev/26')">Fev</div>
+      <div class="fp" onclick="fl(this,'mar/26')">Mar</div>
+      <div class="fp" onclick="fl(this,'abr/26')">Abr</div>
+      <input class="si" placeholder="Buscar..." oninput="slanc(this.value)">
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Mês</th><th>Cliente</th><th>Técnica</th><th>Facilitadora</th><th>Plano</th><th>Forma</th><th class="tr">Valor</th><th class="tr">%</th><th class="tr">Repasse</th><th>Status</th></tr></thead>
+      <tbody id="ltable"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tab-repasses">
+
+  <!-- Seletor de mês -->
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;align-items:center">
+    <div class="fp active" onclick="setRepMes(this,'all')" id="rpm-all">Todos</div>
+    <div class="fp" onclick="setRepMes(this,'set/25')">Set/25</div>
+    <div class="fp" onclick="setRepMes(this,'out/25')">Out/25</div>
+    <div class="fp" onclick="setRepMes(this,'nov/25')">Nov/25</div>
+    <div class="fp" onclick="setRepMes(this,'dez/25')">Dez/25</div>
+    <div class="fp" onclick="setRepMes(this,'jan/26')">Jan/26</div>
+    <div class="fp" onclick="setRepMes(this,'fev/26')">Fev/26</div>
+    <div class="fp" onclick="setRepMes(this,'mar/26')">Mar/26</div>
+    <div class="fp" onclick="setRepMes(this,'abr/26')">Abr/26</div>
+  </div>
+
+  <!-- Cards sumário -->
+  <div class="g4" id="rcards"></div>
+
+  <!-- Blocos por facilitadora -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px" id="rfac-blocks"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px" id="pdf-btns"></div>
+
+  <!-- Tabela mês × facilitadora -->
+  <div class="panel">
+    <div class="ph">
+      <span class="pt">Tabela consolidada — mês × facilitadora</span>
+      <span style="font-family:'DM Mono',monospace;font-size:.6rem;color:#888">% aulas + horas aula + galeria</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead id="rtable-head"></thead>
+        <tbody id="rtable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Detalhe por aluno -->
+  <div class="panel">
+    <div class="ph"><span class="pt">Detalhe por aluno — repasse de aulas</span></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Mês</th><th>Facilitadora</th><th>Aluno</th><th>Técnica</th>
+        <th class="tr">Valor</th><th class="tr">%</th><th class="tr">Repasse</th><th>Status</th>
+      </tr></thead>
+      <tbody id="rdet-table"></tbody></table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── ABA AGENDA ─────────────────────────────────────── -->
+<div class="section" id="tab-agenda">
+
+  <!-- Controles topo -->
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+    <button class="btn-ref" onclick="agMesAnterior()" style="font-size:.9rem;padding:5px 12px">‹</button>
+    <span id="ag-titulo" style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;min-width:180px;text-align:center"></span>
+    <button class="btn-ref" onclick="agMesProximo()" style="font-size:.9rem;padding:5px 12px">›</button>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button class="bto" onclick="openTurmas()" style="font-size:.65rem;padding:6px 14px">⚙ Gerenciar Turmas</button>
+      <button class="btp" onclick="openDiaForm(null)" style="font-size:.65rem;padding:6px 14px">＋ Registrar Aula</button>
+    </div>
+  </div>
+
+  <!-- Cards resumo do mês -->
+  <div class="g4" id="ag-cards" style="margin-bottom:18px"></div>
+
+  <!-- Calendário -->
+  <div class="panel" style="margin-bottom:18px">
+    <div class="ph"><span class="pt">Calendário de aulas</span><span style="font-family:'DM Mono',monospace;font-size:.6rem;color:#aaa">clique em um dia para registrar ou editar</span></div>
+    <div style="padding:16px">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px">
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:.55rem;color:#aaa;padding:4px">DOM</div>
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:.55rem;color:#aaa;padding:4px">SEG</div>
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:.55rem;color:#aaa;padding:4px">TER</div>
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:.55rem;color:#aaa;padding:4px">QUA</div>
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:.55rem;color:#aaa;padding:4px">QUI</div>
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:.55rem;color:#aaa;padding:4px">SEX</div>
+        <div style="text-align:center;font-family:'DM Mono',monospace;font-size:.55rem;color:#aaa;padding:4px">SÁB</div>
+      </div>
+      <div id="ag-cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div>
+    </div>
+  </div>
+
+  <!-- Lista de aulas do mês -->
+  <div class="panel">
+    <div class="ph"><span class="pt">Aulas registradas</span></div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th>Data</th><th>Turma</th><th>Facilitadora</th>
+          <th class="tr">Horas</th><th class="tr">Valor/h</th><th class="tr">Total horas</th>
+          <th>Presença</th><th></th>
+        </tr></thead>
+        <tbody id="ag-lista"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── ABA GALERIA ────────────────────────────────────── -->
+<div class="section" id="tab-galeria">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.1rem">Vendas da Galeria</h2>
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;color:#888;margin-top:2px">prints · obras · adesivos · qualquer produto</div>
+    </div>
+    <button class="btp" onclick="openGaleriaForm()" style="font-size:.65rem;padding:7px 16px">＋ Registrar Venda</button>
+  </div>
+
+  <!-- Cards -->
+  <div class="g4" id="gal-cards" style="margin-bottom:18px"></div>
+
+  <!-- Filtro mês -->
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+    <div class="fp active" onclick="setGalMes(this,'all')">Todos</div>
+    <div class="fp" onclick="setGalMes(this,'dez/25')">Dez/25</div>
+    <div class="fp" onclick="setGalMes(this,'jan/26')">Jan/26</div>
+    <div class="fp" onclick="setGalMes(this,'fev/26')">Fev/26</div>
+    <div class="fp" onclick="setGalMes(this,'mar/26')">Mar/26</div>
+    <div class="fp" onclick="setGalMes(this,'abr/26')">Abr/26</div>
+    <div class="fp" onclick="setGalMes(this,'mai/26')">Mai/26</div>
+  </div>
+
+  <!-- Tabela de vendas -->
+  <div class="panel">
+    <div class="ph"><span class="pt">Histórico de vendas</span></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Data</th><th>Produto / Obra</th><th>Artista</th><th>Cliente</th>
+        <th>Forma</th><th class="tr">Valor</th><th class="tr">%</th><th class="tr">Repasse</th><th>Status</th><th></th>
+      </tr></thead>
+      <tbody id="gal-table"></tbody></table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── ÁREA DE IMPRESSÃO (oculta na tela) ──────────── -->
+<div id="print-area"></div>
+
+
+<!-- ── ABA ESTOQUE ────────────────────────────────────── -->
+<div class="section" id="tab-estoque">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.1rem">Estoque & Produtos</h2>
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;color:#888;margin-top:2px">materiais de aula · produtos da galeria · controle de custo e margem</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="bto" onclick="openNFForm()" style="font-size:.65rem;padding:7px 14px">📄 Importar NF</button>
+      <button class="btp" onclick="openProdutoForm(null)" style="font-size:.65rem;padding:7px 14px">＋ Produto Manual</button>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="g4" id="est-cards" style="margin-bottom:18px"></div>
+
+  <!-- Filtros -->
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+    <div class="fp active" onclick="setEstFiltro(this,'all')">Todos</div>
+    <div class="fp" onclick="setEstFiltro(this,'material')">Materiais aula</div>
+    <div class="fp" onclick="setEstFiltro(this,'galeria')">Galeria / loja</div>
+    <div class="fp" onclick="setEstFiltro(this,'baixo')">⚠ Estoque baixo</div>
+    <input class="si" placeholder="Buscar produto…" oninput="setEstBusca(this.value)" style="margin-left:auto">
+  </div>
+
+  <!-- Tabela -->
+  <div class="panel">
+    <div class="ph">
+      <span class="pt">Produtos em estoque</span>
+      <span style="font-family:'DM Mono',monospace;font-size:.6rem;color:#aaa">custo real · preço sugerido · margem</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Produto</th><th>Categoria</th><th>Fornecedor</th>
+        <th class="tr">Qtd</th><th class="tr">Custo unit.</th>
+        <th class="tr">Preço venda</th><th class="tr">Margem</th>
+        <th>Status</th><th></th>
+      </tr></thead>
+      <tbody id="est-table"></tbody></table>
+    </div>
+  </div>
+
+  <!-- Despesas de curadoria -->
+  <div class="panel" style="margin-top:18px">
+    <div class="ph">
+      <span class="pt">Despesas de curadoria / uso interno</span>
+      <span style="font-family:'DM Mono',monospace;font-size:.6rem;color:#aaa">itens testados — registrados como despesa operacional</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Data</th><th>Produto</th><th>Fornecedor</th>
+        <th class="tr">Qtd</th><th class="tr">Custo unit.</th><th class="tr">Total despesa</th>
+      </tr></thead>
+      <tbody id="curadoria-table"></tbody></table>
+    </div>
+  </div>
+
+  <!-- Histórico de entradas -->
+  <div class="panel" style="margin-top:18px">
+    <div class="ph"><span class="pt">Histórico de entradas (NFs)</span></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Data</th><th>Fornecedor</th><th>Produtos</th>
+        <th class="tr">Subtotal</th><th class="tr">Frete</th><th class="tr">Total NF</th>
+        <th></th>
+      </tr></thead>
+      <tbody id="nf-table"></tbody></table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="mbg" id="mcfg">
+  <div class="modal">
+    <h2>Configuração da API</h2>
+    <p class="mp">Cole abaixo a URL gerada pelo Google Apps Script. Ela fica salva só no seu navegador.</p>
+    <div class="fg">
+      <label>URL do Apps Script (Web App)</label>
+      <input type="text" id="cfg-url" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div class="hint">
+      <strong>Ainda não tem a URL? Siga estes passos:</strong><br>
+      1. Acesse <strong>script.google.com</strong> → clique em <strong>Novo projeto</strong><br>
+      2. Delete o código de exemplo e cole o conteúdo do arquivo <code>apps_script_afp.js</code><br>
+      3. Clique em <strong>Implantar → Nova implantação</strong><br>
+      4. Tipo: <strong>App da Web</strong> | Executar como: <strong>Eu mesmo</strong> | Acesso: <strong>Qualquer pessoa</strong><br>
+      5. Clique em <strong>Implantar</strong>, autorize a permissão solicitada e copie a URL
+    </div>
+    <div class="mf">
+      <button class="bto" onclick="closeCfg()">Cancelar</button>
+      <button class="btp" onclick="saveCfg()">Salvar e conectar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+
+const D={cobrancas:[],clientes:[],lancamentos:[],grupos:[],galeriaVendas:[]};
+let cfilt='all',csrch='',lfilt='all',lsrch='',clsrch='';
+const BRL=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function getCfg(){try{return JSON.parse(localStorage.getItem('afp_cfg')||'{}')}catch{return{}}}
+function setCfg(o){try{localStorage.setItem('afp_cfg',JSON.stringify(o))}catch{}}
+function openCfg(){document.getElementById('cfg-url').value=getCfg().apiUrl||'';document.getElementById('mcfg').classList.add('open')}
+function closeCfg(){document.getElementById('mcfg').classList.remove('open')}
+function saveCfg(){setCfg({apiUrl:document.getElementById('cfg-url').value.trim()});closeCfg();loadAll()}
+
+function sw(id){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  // Activate tab by matching data or text
+  document.querySelectorAll('.tab').forEach(function(t){
+    var oc=t.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+id+"'")!==-1||oc.indexOf('"'+id+'"')!==-1) t.classList.add('active');
+  });
+  var sec=document.getElementById('tab-'+id);
+  if(sec) sec.classList.add('active');
+  if(id==='agenda')  setTimeout(function(){if(typeof renderAgenda==='function')renderAgenda();},0);
+  if(id==='home')    setTimeout(function(){if(typeof renderHome==='function')renderHome();},0);
+  if(id==='galeria') setTimeout(function(){if(typeof renderGaleria==='function')renderGaleria();},0);
+  if(id==='estoque') setTimeout(function(){if(typeof renderEstoque==='function')renderEstoque();},0);
+}
+
+function setst(src,state,msg){
+  document.getElementById('d-'+src).className='dot '+(state==='ok'?'ok':state==='err'?'err':'loading');
+  document.getElementById('s-'+src).textContent=msg;
+}
+
+async function loadAll(){
+  const cfg=getCfg();
+  const btn=document.getElementById('btnref');
+  if(!btn){setTimeout(loadAll,200);return;}
+  btn.textContent='↻ Carregando…';btn.classList.add('spin');
+  if(!cfg.apiUrl){showSetup();btn.textContent='↻ Atualizar';btn.classList.remove('spin');return}
+  setst('api','loading','API: buscando dados…');setst('sh','loading','Sheets: aguardando…');
+  try{
+    const url=cfg.apiUrl+(cfg.apiUrl.includes('?')?'&':'?')+'action=all&_='+Date.now();
+    const res=await fetch(url);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    if(data.error)throw new Error(data.error);
+    D.cobrancas=data.cobrancas||[];
+    D.lancamentos=data.lancamentos||[];
+    D.grupos=data.grupos||[];
+    D.galeriaVendas=data.galeriaVendas||[];
+    // build clientes from cobranças — group by id to avoid '—' collisions
+    const byN={};
+    D.cobrancas.forEach(c=>{
+      const key=c.id||c.nome||'desconhecido';
+      if(!byN[key])byN[key]={nome:c.nome&&c.nome!=='—'?c.nome:'(sem nome)',pago:0,aVencer:0,vencido:0};
+      if(['Recebida','Confirmada','Recebido em dinheiro'].includes(c.situacao))byN[key].pago+=c.valor;
+      else if(c.situacao==='Aguardando pagamento')byN[key].aVencer+=c.valor;
+      else if(c.situacao==='Vencida')byN[key].vencido+=c.valor;
+    });
+    // Merge entries with same nome (different IDs but same person)
+    const byNome={};
+    Object.values(byN).forEach(c=>{
+      const n=c.nome;
+      if(!byNome[n])byNome[n]={nome:n,pago:0,aVencer:0,vencido:0};
+      byNome[n].pago+=c.pago;byNome[n].aVencer+=c.aVencer;byNome[n].vencido+=c.vencido;
+    });
+    D.clientes=Object.values(byNome).filter(c=>c.nome!=='—').sort((a,b)=>b.pago-a.pago);
+    setst('api','ok','ASAAS: '+D.cobrancas.length+' cobranças');
+    setst('sh','ok','Sheets: '+D.lancamentos.length+' lançamentos · '+D.galeriaVendas.length+' vendas galeria');
+    document.getElementById('cobr-setup').innerHTML='';
+    renderAll();
+  }catch(e){
+    setst('api','err','Erro: '+e.message.slice(0,50));
+    setst('sh','err','Verifique a URL do Apps Script');
+    console.error(e);showSetup();
+  }
+  const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('lupd').textContent='atualizado às '+now;
+  btn.textContent='↻ Atualizar';btn.classList.remove('spin');
+}
+
+function showSetup(){
+  document.getElementById('cobr-setup').innerHTML=`
+  <div class="setup-banner">
+    <div style="flex:1">
+      <h2>Configure a conexão com seus dados</h2>
+      <p>O dashboard precisa da URL do Google Apps Script para buscar cobranças do ASAAS e lançamentos da planilha automaticamente.</p>
+      <div class="step"><div class="step-n">1</div><span>Abra <strong>script.google.com</strong> → Novo projeto → cole o código do arquivo <code>apps_script_afp.js</code></span></div>
+      <div class="step"><div class="step-n">2</div><span><strong>Implantar → Nova implantação</strong> → App da Web → Executar como: <em>Eu mesmo</em> → Acesso: <em>Qualquer pessoa</em></span></div>
+      <div class="step"><div class="step-n">3</div><span>Copie a URL gerada → clique em <strong>⚙</strong> acima e cole</span></div>
+    </div>
+    <button class="btp" onclick="openCfg()" style="flex-shrink:0;align-self:center;padding:12px 24px">⚙ Configurar agora</button>
+  </div>`;
+}
+
+function renderAll(){renderCobr();renderClientes();renderLanc();renderRep();renderHome();renderGaleria();}
+
+function getCF(){
+  return D.cobrancas.filter(c=>{
+    const pend=['Aguardando pagamento','Vencida'].includes(c.situacao);
+    const mf=cfilt==='all'?true:cfilt==='pendente'?pend:c.situacao===cfilt;
+    const ms=!csrch||c.nome.toLowerCase().includes(csrch)||c.descricao.toLowerCase().includes(csrch);
+    return mf&&ms;
+  });
+}
+
+function renderCobr(){
+  const all=D.cobrancas;
+  const total=all.reduce((s,c)=>s+c.valor,0);
+  const rec=all.filter(c=>['Recebida','Confirmada','Recebido em dinheiro'].includes(c.situacao)).reduce((s,c)=>s+c.valor,0);
+  const pend=all.filter(c=>c.situacao==='Aguardando pagamento').reduce((s,c)=>s+c.valor,0);
+  const venc=all.filter(c=>c.situacao==='Vencida').reduce((s,c)=>s+c.valor,0);
+  document.getElementById('cobr-cards').innerHTML=`
+    <div class="card dk"><div class="cl">Total cobrado</div><div class="cv">${BRL(total)}</div><div class="cs">${all.length} cobranças</div></div>
+    <div class="card"><div class="cl">Recebido</div><div class="cv" style="color:var(--sage)">${BRL(rec)}</div><div class="cs">${all.filter(c=>['Recebida','Confirmada','Recebido em dinheiro'].includes(c.situacao)).length} pagas</div></div>
+    <div class="card"><div class="cl">Pendente</div><div class="cv" style="color:var(--gold)">${BRL(pend)}</div><div class="cs">${all.filter(c=>c.situacao==='Aguardando pagamento').length} aguardando</div></div>
+    <div class="card"><div class="cl">Vencido</div><div class="cv" style="color:var(--terracotta)">${BRL(venc)}</div><div class="cs">${all.filter(c=>c.situacao==='Vencida').length} em atraso</div></div>`;
+  const pends=all.filter(c=>['Aguardando pagamento','Vencida'].includes(c.situacao)).sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
+  document.getElementById('cpcount').textContent=pends.length+' pendentes';
+  const today=new Date().toISOString().slice(0,10);
+  document.getElementById('cpend').innerHTML=pends.map(c=>{
+    const cl=c.vencimento<today?'vr':c.vencimento<=addD(today,7)?'vo':'';
+    return`<tr><td class="fw" style="font-size:.73rem">${fn(c.nome)}</td><td style="font-size:.68rem;color:#888;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.descricao||'—'}</td><td class="tr mono fw">${BRL(c.valor)}</td><td class="mono ${cl}" style="font-size:.68rem">${fmtD(c.vencimento)}</td><td><span class="badge ${c.situacao==='Vencida'?'br':'by'}">${c.situacao==='Vencida'?'VENCIDA':'pendente'}</span></td></tr>`;
+  }).join('')||'<tr><td colspan="5" class="empty">Nenhuma pendência 🎉</td></tr>';
+  const byT={};
+  all.forEach(c=>{const t=cat(c.descricao);if(!byT[t])byT[t]={total:0,rec:0};byT[t].total+=c.valor;if(['Recebida','Confirmada','Recebido em dinheiro'].includes(c.situacao))byT[t].rec+=c.valor});
+  const tC={Aquarela:'var(--lari)',Guache:'var(--nika)','Pintura em Tela':'var(--silvania)','Clube do Livro':'var(--tamires)','Avulsa (pix)':'#888',Outros:'#bbb'};
+  document.getElementById('cturma').innerHTML=Object.entries(byT).sort((a,b)=>b[1].total-a[1].total).map(([t,d])=>`
+    <div class="pw"><div class="plbl"><span style="color:${tC[t]||'#666'};font-weight:600;font-size:.72rem">${t}</span><span class="mono" style="font-size:.68rem">${BRL(d.total)}</span></div>
+    <div class="pbar"><div class="pfill" style="width:${d.total>0?(d.rec/d.total*100).toFixed(0):0}%;background:${tC[t]||'#666'}"></div></div>
+    <div style="font-family:'DM Mono',monospace;font-size:.57rem;color:#bbb;margin-top:2px">recebido ${BRL(d.rec)} / ${d.total>0?(d.rec/d.total*100).toFixed(0):0}%</div></div>`).join('');
+  renderCT();
+}
+
+function renderCT(){
+  const data=getCF();
+  const SIT={Recebida:'bg',Confirmada:'bb','Aguardando pagamento':'by',Vencida:'br','Recebido em dinheiro':'bg'};
+  const tCl=t=>t==='Aquarela'?'tc-aq':t==='Guache'?'tc-gu':t==='Pintura em Tela'?'tc-pi':t==='Clube do Livro'?'tc-cl':'';
+  document.getElementById('ctable').innerHTML=data.map(c=>`<tr>
+    <td class="fw" style="font-size:.76rem">${c.nome}</td>
+    <td style="font-size:.68rem;color:#888;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.descricao||'—'}</td>
+    <td><span class="tc ${tCl(cat(c.descricao))}">${cat(c.descricao)}</span></td>
+    <td style="font-size:.7rem">${c.forma}</td>
+    <td class="mono" style="font-size:.68rem;color:#888">${fmtD(c.vencimento)}</td>
+    <td class="mono" style="font-size:.68rem;color:#888">${fmtD(c.dataPgto)||'—'}</td>
+    <td class="tr mono fw">${BRL(c.valor)}</td>
+    <td class="tr mono" style="color:#aaa">${BRL(c.valorLiq)}</td>
+    <td><span class="badge ${SIT[c.situacao]||'bx'}">${c.situacao}</span></td>
+  </tr>`).join('')||'<tr><td colspan="9" class="empty">Nenhum resultado</td></tr>';
+}
+function fc(el,f){cfilt=f;document.querySelectorAll('#tab-cobrancas .fp').forEach(p=>p.classList.remove('active'));el.classList.add('active');renderCT()}
+function scbr(q){csrch=q.toLowerCase();renderCT()}
+
+function renderClientes(){
+  const all=D.clientes;
+  document.getElementById('cli-cards').innerHTML=`
+    <div class="card dk"><div class="cl">Total clientes</div><div class="cv">${all.length}</div><div class="cs">com histórico ASAAS</div></div>
+    <div class="card"><div class="cl">Com valor pendente</div><div class="cv" style="color:var(--gold)">${all.filter(c=>c.aVencer>0).length}</div><div class="cs">${BRL(all.reduce((s,c)=>s+c.aVencer,0))}</div></div>
+    <div class="card"><div class="cl">Com valor vencido</div><div class="cv" style="color:var(--terracotta)">${all.filter(c=>c.vencido>0).length}</div><div class="cs">${BRL(all.reduce((s,c)=>s+c.vencido,0))}</div></div>`;
+  renderCliT(all);
+}
+function renderCliT(all){
+  const s=clsrch.toLowerCase();
+  const data=s?all.filter(c=>c.nome.toLowerCase().includes(s)):all;
+  document.getElementById('clitable').innerHTML=data.map(c=>`<tr>
+    <td class="fw">${c.nome}</td>
+    <td class="tr mono" style="color:var(--sage)">${BRL(c.pago)}</td>
+    <td class="tr mono" style="color:${c.aVencer>0?'var(--gold)':'#aaa'}">${c.aVencer>0?BRL(c.aVencer):'—'}</td>
+    <td class="tr mono" style="color:${c.vencido>0?'var(--terracotta)':'#aaa'}">${c.vencido>0?BRL(c.vencido):'—'}</td>
+  </tr>`).join('')||'<tr><td colspan="4" class="empty">Nenhum cliente</td></tr>';
+}
+function scli(q){clsrch=q;renderCliT(D.clientes)}
+
+function getLF(){
+  return D.lancamentos.filter(l=>{
+    const mf=lfilt==='all'||l.mes===lfilt;
+    const ms=!lsrch||l.cliente.toLowerCase().includes(lsrch)||l.tecnica.toLowerCase().includes(lsrch);
+    return mf&&ms;
+  });
+}
+function renderLanc(){
+  const all=D.lancamentos;
+  const tb=all.reduce((s,l)=>s+l.valor,0);
+  const tr=all.reduce((s,l)=>s+l.repasse,0);
+  const um=[...new Set(all.map(l=>l.mes))].length;
+  const lm=all.length>0?all[all.length-1].mes:'—';
+  document.getElementById('lsum').innerHTML=`
+    <div class="card dk"><div class="cl">Receita bruta total</div><div class="cv">${BRL(tb)}</div><div class="cs">${all.length} lançamentos</div></div>
+    <div class="card"><div class="cl">Total repasses</div><div class="cv" style="color:var(--terracotta)">${BRL(tr)}</div><div class="cs">todas as facilitadoras</div></div>
+    <div class="card"><div class="cl">Resultado estimado</div><div class="cv" style="color:var(--sage)">${BRL(tb-tr)}</div><div class="cs">bruto − repasses</div></div>
+    <div class="card"><div class="cl">Meses carregados</div><div class="cv">${um}</div><div class="cs">último: ${lm}</div></div>`;
+  renderLT();
+}
+function renderLT(){
+  const FC={Lari:'var(--lari)',Nika:'var(--nika)','Silvânia':'var(--silvania)',Tamires:'var(--tamires)'};
+  document.getElementById('ltable').innerHTML=getLF().map((l,i)=>{
+    const isPend=l.status!=='Recebido';
+    const rowId=`lr-${l.mes}-${l.cliente}-${i}`.replace(/[^a-zA-Z0-9-]/g,'_');
+    const btnReceber=isPend
+      ?`<button onclick="marcarRecebido(this,'${l.mes}','${l.cliente.replace(/'/g,"\\'")}','${l.tecnica.replace(/'/g,"\\'")}','${l.facilitadora}')"
+          style="padding:3px 9px;background:var(--sage);color:white;border:none;border-radius:2px;font-family:'DM Mono',monospace;font-size:.55rem;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap"
+          title="Marcar como recebido na planilha">✓ Recebido</button>`
+      :'';
+    return`<tr id="${rowId}">
+      <td><span class="badge bx">${l.mes||'—'}</span></td>
+      <td class="fw" style="font-size:.76rem">${l.cliente}</td>
+      <td style="font-size:.7rem">${l.tecnica}</td>
+      <td style="color:${FC[l.facilitadora]||'#888'};font-weight:600;font-size:.73rem">${l.facilitadora}</td>
+      <td style="font-size:.68rem;color:#888">${l.plano}</td>
+      <td style="font-size:.68rem;color:#888">${l.forma}</td>
+      <td class="tr mono fw">${BRL(l.valor)}</td>
+      <td class="tr mono" style="color:#aaa">${(l.pct*100).toFixed(0)}%</td>
+      <td class="tr mono" style="color:${FC[l.facilitadora]||'#888'}">${BRL(l.repasse)}</td>
+      <td style="display:flex;gap:6px;align-items:center">
+        <span class="badge ${l.status==='Recebido'?'bg':'by'}">${l.status}</span>
+        ${btnReceber}
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="10" class="empty">Nenhum lançamento — configure o Apps Script</td></tr>';
+}
+
+async function marcarRecebido(btn, mes, cliente, tecnica, facilitadora){
+  const cfg=getCfg();
+  if(!cfg.apiUrl){alert('Configure o Apps Script primeiro (⚙)');return;}
+  const orig=btn.textContent;
+  btn.textContent='⏳…';btn.disabled=true;
+  try{
+    const payload={action:'marcarRecebido', mes, cliente, tecnica, facilitadora};
+    const res=await fetch(cfg.apiUrl,{method:'POST',body:JSON.stringify(payload)});
+    const data=await res.json();
+    if(data.error)throw new Error(data.error);
+    // Atualiza visualmente sem recarregar tudo
+    const td=btn.closest('td');
+    td.innerHTML='<span class="badge bg">Recebido</span>';
+    // Atualiza no array local também
+    const l=D.lancamentos.find(l=>l.mes===mes&&l.cliente===cliente&&l.tecnica===tecnica&&l.facilitadora===facilitadora);
+    if(l)l.status='Recebido';
+  }catch(e){
+    btn.textContent=orig;btn.disabled=false;
+    alert('Erro ao salvar: '+e.message);
+  }
+}
+function fl(el,f){lfilt=f;document.querySelectorAll('#tab-lancamentos .fp').forEach(p=>p.classList.remove('active'));el.classList.add('active');renderLT()}
+function slanc(q){lsrch=q.toLowerCase();renderLT()}
+
+// ── REPASSES CONSOLIDADOS ──────────────────────────────
+const MESES_REP = ['set/25','out/25','nov/25','dez/25','jan/26','fev/26','mar/26','abr/26'];
+const FC_REP = {Lari:'var(--lari)',Nika:'var(--nika)','Silvânia':'var(--silvania)',Tamires:'var(--tamires)'};
+const FC_BG  = {Lari:'#F0F5F0',Nika:'#FBF3F0','Silvânia':'#FBF8EE',Tamires:'#F5F2FB'};
+const FACS   = ['Lari','Nika','Silvânia','Tamires'];
+
+// Vendas galeria rateadas por mês (calculadas a partir dos dados históricos)
+// Período → artista → valor repasse; rateado 50/50 nos meses adjacentes
+const GAL = {
+  Lari:    {'dez/25':81.68,'jan/26':117.92,'fev/26':36.05,'mar/26':9.25},
+  Nika:    {'dez/25':80.15,'jan/26':133.97,'fev/26':66.48,'mar/26':12.60},
+  'Silvânia':{'dez/25':63.0,'jan/26':63.0,'fev/26':0,'mar/26':0},
+  Tamires: {'dez/25':44.65,'jan/26':57.40,'fev/26':24.63,'mar/26':14.40},
+};
+
+// Horas aula (R$) por mês — custo das horas ensinadas pelas facilitadoras
+// Lari = turmas de aquarela; valores calculados na planilha de horas
+const HORAS_MES = {
+  'set/25':370,'out/25':870,'nov/25':890,'dez/25':830,
+  'jan/26':1030,'fev/26':1020,'mar/26':1190,'abr/26':510
+};
+
+let repMes = 'all';
+
+function setRepMes(el, m) {
+  repMes = m;
+  document.querySelectorAll('#tab-repasses .fp').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderRep();
+}
+
+function calcAulasFac(mes, fac) {
+  const lc = D.lancamentos.filter(l =>
+    (mes === 'all' || l.mes === mes) && l.facilitadora === fac && l.repasse > 0
+  );
+  return lc.reduce((s,l) => s + l.repasse, 0);
+}
+
+function calcHorasFac(mes, fac) {
+  // Horas aula são de Lari (turmas de aquarela)
+  if (fac !== 'Lari') return 0;
+  if (mes === 'all') return Object.values(HORAS_MES).reduce((s,v)=>s+v,0);
+  return HORAS_MES[mes] || 0;
+}
+
+function calcGaleriaFac(mes, fac) {
+  const g = GAL[fac] || {};
+  if (mes === 'all') return Object.values(g).reduce((s,v)=>s+v,0);
+  return g[mes] || 0;
+}
+
+function renderRep(){
+  const meses = repMes === 'all' ? MESES_REP : [repMes];
+
+  // Totais por facilitadora
+  const totals = {};
+  FACS.forEach(f => {
+    totals[f] = {
+      aulas:   calcAulasFac(repMes, f),
+      horas:   calcHorasFac(repMes, f),
+      galeria: calcGaleriaFac(repMes, f),
+    };
+    totals[f].total = totals[f].aulas + totals[f].horas + totals[f].galeria;
+  });
+  const grand = FACS.reduce((s,f) => s + totals[f].total, 0);
+  const totalAulas = FACS.reduce((s,f) => s + totals[f].aulas, 0);
+  const totalHoras = totals['Lari'].horas;
+  const totalGal   = FACS.reduce((s,f) => s + totals[f].galeria, 0);
+
+  // Summary cards
+  document.getElementById('rcards').innerHTML = `
+    <div class="card dk"><div class="cl">Total a repassar</div><div class="cv">${BRL(grand)}</div><div class="cs">${repMes==='all'?'todos os meses':repMes}</div></div>
+    <div class="card"><div class="cl">% de aulas</div><div class="cv" style="color:var(--terracotta)">${BRL(totalAulas)}</div><div class="cs">das 4 facilitadoras</div></div>
+    <div class="card"><div class="cl">Horas aula (Lari)</div><div class="cv" style="color:var(--lari)">${BRL(totalHoras)}</div><div class="cs">calculado por nº de alunos/h</div></div>
+    <div class="card"><div class="cl">Galeria / loja</div><div class="cv" style="color:var(--gold)">${BRL(totalGal)}</div><div class="cs">obras e itens vendidos</div></div>
+  `;
+
+  // Blocos por facilitadora
+  document.getElementById('rfac-blocks').innerHTML = FACS.map(f => {
+    const d = totals[f];
+    const nAlunos = D.lancamentos.filter(l=>(repMes==='all'||l.mes===repMes)&&l.facilitadora===f&&l.repasse>0).length;
+    return `
+    <div style="background:${FC_BG[f]};border:1px solid var(--border);border-top:3px solid ${FC_REP[f]};border-radius:4px;overflow:hidden">
+      <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)">
+        <span style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:${FC_REP[f]}">${f}</span>
+        <span style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:${FC_REP[f]}">${BRL(d.total)}</span>
+      </div>
+      <div style="padding:14px 18px">
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:.75rem;color:#666;display:flex;align-items:center;gap:6px">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--terracotta);display:inline-block"></span>% sobre aulas
+            <span style="font-family:'DM Mono',monospace;font-size:.6rem;color:#aaa">${nAlunos} alunos</span>
+          </span>
+          <span style="font-family:'DM Mono',monospace;font-size:.8rem;font-weight:600">${BRL(d.aulas)}</span>
+        </div>
+        ${f==='Lari'?`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:.75rem;color:#666;display:flex;align-items:center;gap:6px">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--lari);display:inline-block"></span>Horas aula ensinadas
+          </span>
+          <span style="font-family:'DM Mono',monospace;font-size:.8rem;font-weight:600;color:var(--lari)">${BRL(d.horas)}</span>
+        </div>`:''}
+        <div style="display:flex;justify-content:space-between;padding:7px 0">
+          <span style="font-size:.75rem;color:#666;display:flex;align-items:center;gap:6px">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block"></span>Galeria / loja
+          </span>
+          <span style="font-family:'DM Mono',monospace;font-size:.8rem;font-weight:600;color:${d.galeria>0?'var(--gold)':'#ccc'}">${BRL(d.galeria)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:4px;border-top:1.5px solid ${FC_REP[f]}">
+          <span style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:${FC_REP[f]}">Total a pagar</span>
+          <span style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:${FC_REP[f]}">${BRL(d.total)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Tabela mês × facilitadora
+  document.getElementById('rtable-head').innerHTML = `<tr>
+    <th>Mês</th>
+    ${FACS.map(f=>`<th class="tr" style="color:${FC_REP[f]}">${f}</th>`).join('')}
+    <th class="tr">Total</th>
+  </tr>`;
+
+  let rows = '';
+  const colTots = FACS.map(()=>0);
+  let grandT = 0;
+  MESES_REP.forEach(mes => {
+    const vals = FACS.map(f => calcAulasFac(mes,f) + calcHorasFac(mes,f) + calcGaleriaFac(mes,f));
+    const rowT = vals.reduce((s,v)=>s+v,0);
+    vals.forEach((v,i) => { colTots[i]+=v; });
+    grandT += rowT;
+    const isActive = repMes === mes;
+    rows += `<tr style="${isActive?'background:var(--cream);font-weight:600':''}">
+      <td class="mono fw">${mes}</td>
+      ${vals.map((v,i)=>`<td class="tr mono" style="color:${v>0?FC_REP[FACS[i]]:'#ccc'}">${v>0?BRL(v):'—'}</td>`).join('')}
+      <td class="tr mono fw">${BRL(rowT)}</td>
+    </tr>`;
+  });
+  rows += `<tr style="background:var(--ink)">
+    <td class="mono fw" style="color:var(--blush);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase">TOTAL</td>
+    ${colTots.map((v,i)=>`<td class="tr mono fw" style="color:${FC_REP[FACS[i]]}">${BRL(v)}</td>`).join('')}
+    <td class="tr mono fw" style="color:var(--cream)">${BRL(grandT)}</td>
+  </tr>`;
+  document.getElementById('rtable').innerHTML = rows;
+
+  // Detalhe por aluno
+  const det = D.lancamentos
+    .filter(l => (repMes==='all'||l.mes===repMes) && l.repasse > 0)
+    .sort((a,b) => (a.facilitadora||'').localeCompare(b.facilitadora||'') || MESES_REP.indexOf(a.mes)-MESES_REP.indexOf(b.mes));
+  renderPDFBtns();
+  document.getElementById('rdet-table').innerHTML = det.map(l=>`<tr>
+    <td><span class="badge bx">${l.mes||'—'}</span></td>
+    <td style="color:${FC_REP[l.facilitadora]||'#888'};font-weight:600">${l.facilitadora}</td>
+    <td style="font-size:.76rem">${l.cliente}</td>
+    <td style="font-size:.7rem;color:#888">${l.tecnica}</td>
+    <td class="tr mono">${BRL(l.valor)}</td>
+    <td class="tr mono" style="color:#aaa">${(l.pct*100).toFixed(0)}%</td>
+    <td class="tr mono fw" style="color:${FC_REP[l.facilitadora]||'#888'}">${BRL(l.repasse)}</td>
+    <td><span class="badge ${l.status==='Recebido'?'bg':'by'}">${l.status}</span></td>
+  </tr>`).join('') || '<tr><td colspan="8" class="empty">Nenhum lançamento com repasse</td></tr>';
+}
+
+function cat(d){
+  if(!d)return'Outros';const s=d.toLowerCase();
+  if(s.includes('clube do livro'))return'Clube do Livro';
+  if(s.includes('aquarela'))return'Aquarela';
+  if(s.includes('guache'))return'Guache';
+  if(s.includes('pintura')||s.includes('tela')||s.includes('óleo'))return'Pintura em Tela';
+  if(s.includes('pix recebido')||s.includes('automaticamente'))return'Avulsa (pix)';
+  return'Outros';
+}
+function fmtD(d){if(!d)return'';if(d.includes('/'))return d;const p=d.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:d}
+function addD(ds,days){const d=new Date(ds);d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
+function fn(n){return(n||'').split(' ').slice(0,2).join(' ')}
+
+
+// ── FORMULÁRIO DE NOVO LANÇAMENTO ──────────────────────
+const PCT_DEFAULT = {Lari: 10, Nika: 10, 'Silvânia': 50, Tamires: 0};
+
+function openForm() {
+  document.getElementById('mform').classList.add('open');
+  document.getElementById('fl-msg').style.display = 'none';
+  document.getElementById('fl-btn').textContent = '💾 Salvar na planilha';
+  document.getElementById('fl-btn').disabled = false;
+}
+function closeForm() {
+  document.getElementById('mform').classList.remove('open');
+}
+
+function autoFillPct() {
+  const fac = document.getElementById('fl-facilitadora').value;
+  const val = parseFloat(document.getElementById('fl-valor').value) || 0;
+  const pctEl = document.getElementById('fl-pct');
+  // só preenche se ainda não foi editado manualmente
+  if (fac && (pctEl.value === '' || pctEl.dataset.auto === '1')) {
+    pctEl.value = PCT_DEFAULT[fac] ?? 0;
+    pctEl.dataset.auto = '1';
+  }
+  // preview repasse
+  const pct = parseFloat(pctEl.value) || 0;
+  const rep = val * (pct / 100);
+  document.getElementById('fl-rep-preview').textContent = 'R$ ' + rep.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'fl-pct') { e.target.dataset.auto = '0'; autoFillPct(); }
+  if (e.target.id === 'fl-valor') autoFillPct();
+});
+
+async function salvarLancamento() {
+  const cfg = getCfg();
+  if (!cfg.apiUrl) { alert('Configure a URL do Apps Script primeiro (botão ⚙)'); return; }
+
+  const cliente = document.getElementById('fl-cliente').value.trim();
+  const valor   = parseFloat(document.getElementById('fl-valor').value);
+  const fac     = document.getElementById('fl-facilitadora').value;
+  const tec     = document.getElementById('fl-tecnica').value;
+  if (!cliente) { showFormMsg('error', 'Informe o nome do cliente.'); return; }
+  if (!valor || valor <= 0) { showFormMsg('error', 'Informe um valor válido.'); return; }
+  if (!fac)     { showFormMsg('error', 'Selecione a facilitadora.'); return; }
+  if (!tec)     { showFormMsg('error', 'Selecione a técnica.'); return; }
+
+  const pct    = (parseFloat(document.getElementById('fl-pct').value) || 0) / 100;
+  const repasse = Math.round(valor * pct * 100) / 100;
+  const mes    = document.getElementById('fl-mes').value;
+  const plano  = document.getElementById('fl-plano').value;
+  const forma  = document.getElementById('fl-forma').value;
+  const status = document.getElementById('fl-status').value;
+
+  const btn = document.getElementById('fl-btn');
+  btn.textContent = '⏳ Salvando…'; btn.disabled = true;
+
+  try {
+    // Apps Script recebe via POST com dados no body
+    const payload = { action: 'addLancamento', mes, cliente, tecnica: tec, facilitadora: fac, plano, forma, valor, pct, repasse, status };
+    const res = await fetch(cfg.apiUrl, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    showFormMsg('ok', '✓ Salvo com sucesso! Atualizando dados…');
+    // Reset form
+    ['fl-cliente','fl-valor','fl-pct'].forEach(id => { document.getElementById(id).value=''; });
+    ['fl-tecnica','fl-facilitadora','fl-plano','fl-forma'].forEach(id => { document.getElementById(id).selectedIndex=0; });
+    document.getElementById('fl-rep-preview').textContent = 'R$ 0,00';
+    btn.textContent = '💾 Salvar na planilha'; btn.disabled = false;
+    // Refresh data after 1.5s
+    setTimeout(() => { loadAll(); closeForm(); }, 1800);
+  } catch(e) {
+    showFormMsg('error', 'Erro: ' + e.message);
+    document.getElementById('fl-btn').textContent = '💾 Salvar na planilha';
+    document.getElementById('fl-btn').disabled = false;
+  }
+}
+
+// ── RELATÓRIO PDF POR FACILITADORA ─────────────────────
+function gerarPDFRepasse(fac) {
+  const mes = repMes === 'all' ? getMesVigente() : repMes;
+  const FC = {Lari:'#6B8C6E', Nika:'#C4603A', 'Silvânia':'#C9A84C', Tamires:'#7B6FA0'};
+  const cor = FC[fac] || '#333';
+
+  // Aulas detalhadas
+  const aulas = D.lancamentos.filter(l =>
+    (repMes === 'all' ? l.mes === getMesVigente() : l.mes === mes) &&
+    l.facilitadora === fac && l.repasse > 0
+  );
+
+  const totalAulas  = aulas.reduce((s, l) => s + l.repasse, 0);
+  const totalHoras  = calcHorasFac(mes, fac);
+  const totalGaleria = calcGaleriaFac(mes, fac);
+
+  // Galeria vendas
+  const galVendas = getGalVendas().filter(v => v.mes === mes && v.artista === fac);
+  const galLocal  = galVendas.reduce((s, v) => s + (v.repasse || 0), 0);
+  const totalGalFinal = totalGaleria + galLocal;
+
+  const grand = totalAulas + totalHoras + totalGalFinal;
+
+  const hoje = new Date().toLocaleDateString('pt-BR');
+  const mesLabel = mes.toUpperCase();
+
+  // Linha de cada aluno
+  const linhasAulas = aulas.map(l => `
+    <tr>
+      <td>${l.cliente}</td>
+      <td>${l.tecnica}</td>
+      <td>${l.plano || '—'}</td>
+      <td style="text-align:right">${BRL(l.valor)}</td>
+      <td style="text-align:right;color:#888">${(l.pct * 100).toFixed(0)}%</td>
+      <td style="text-align:right;font-weight:600;color:${cor}">${BRL(l.repasse)}</td>
+    </tr>`).join('');
+
+  // Linhas de galeria
+  const linhasGal = galVendas.map(v => `
+    <tr>
+      <td>${v.produto}</td>
+      <td>${v.cat || 'Galeria'}</td>
+      <td>${v.forma || '—'}</td>
+      <td style="text-align:right">${BRL(v.valor)}</td>
+      <td style="text-align:right;color:#888">${v.pct || 0}%</td>
+      <td style="text-align:right;font-weight:600;color:${cor}">${BRL(v.repasse || 0)}</td>
+    </tr>`).join('');
+
+  // Data disponibilidade repasse
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const [mesNome, anoStr] = mes.split('/');
+  const mesIdx = meses.indexOf(mesNome);
+  const anoFull = 2000 + parseInt(anoStr || '26');
+  const ultimoDia = new Date(anoFull, mesIdx + 1, 0);
+  const dataCartao = new Date(ultimoDia);
+  dataCartao.setDate(dataCartao.getDate() + 31);
+  const fmt = d => String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+
+  const html = `
+  <div class="print-page" style="font-family:'DM Sans',sans-serif;padding:32px;max-width:680px;margin:0 auto">
+    <div class="print-header" style="border-bottom:3px solid ${cor};padding-bottom:14px;margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#1A1208">Art for People</div>
+          <div style="font-family:'DM Mono',monospace;font-size:.65rem;color:#888;margin-top:2px;letter-spacing:.08em">RELATÓRIO DE REPASSE · ${mesLabel}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:${cor}">${fac}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:.6rem;color:#aaa">gerado em ${hoje}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumo -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px">
+      <div style="background:#F5F0E8;border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:4px">% sobre aulas</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700">${BRL(totalAulas)}</div>
+        <div style="font-size:.65rem;color:#aaa">${aulas.length} alunos</div>
+      </div>
+      ${fac === 'Lari' ? `<div style="background:#F0F5F0;border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:4px">Horas aula</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:${cor}">${BRL(totalHoras)}</div>
+      </div>` : `<div style="background:#F5F0E8;border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:4px">Galeria / loja</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#C9A84C">${BRL(totalGalFinal)}</div>
+      </div>`}
+      <div style="background:${cor}15;border:1.5px solid ${cor};border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:${cor};margin-bottom:4px">Total a receber</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:${cor}">${BRL(grand)}</div>
+      </div>
+    </div>
+
+    <!-- Detalhe aulas -->
+    ${aulas.length > 0 ? `
+    <div style="margin-bottom:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px;border-bottom:1px solid #D8CFC0;padding-bottom:6px">Detalhamento — Aulas</div>
+      <table class="print-table">
+        <thead><tr>
+          <th>Aluno</th><th>Técnica</th><th>Plano</th>
+          <th style="text-align:right">Valor</th><th style="text-align:right">%</th><th style="text-align:right">Repasse</th>
+        </tr></thead>
+        <tbody>${linhasAulas}</tbody>
+        <tfoot><tr class="print-total-row">
+          <td colspan="5" style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em">TOTAL AULAS</td>
+          <td style="text-align:right;color:${cor}">${BRL(totalAulas)}</td>
+        </tr></tfoot>
+      </table>
+    </div>` : ''}
+
+    <!-- Detalhe horas (Lari) -->
+    ${fac === 'Lari' && totalHoras > 0 ? `
+    <div style="margin-bottom:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px;border-bottom:1px solid #D8CFC0;padding-bottom:6px">Horas Aula Ensinadas</div>
+      <div style="background:#F0F5F0;border-radius:4px;padding:12px 14px;font-size:.78rem">
+        Valor referente às horas de aula ensinadas no mês de ${mesLabel}: <strong style="color:${cor}">${BRL(totalHoras)}</strong>
+      </div>
+    </div>` : ''}
+
+    <!-- Detalhe galeria -->
+    ${galVendas.length > 0 ? `
+    <div style="margin-bottom:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px;border-bottom:1px solid #D8CFC0;padding-bottom:6px">Vendas Galeria / Loja</div>
+      <table class="print-table">
+        <thead><tr>
+          <th>Produto</th><th>Categoria</th><th>Forma</th>
+          <th style="text-align:right">Valor</th><th style="text-align:right">%</th><th style="text-align:right">Repasse</th>
+        </tr></thead>
+        <tbody>${linhasGal}</tbody>
+        <tfoot><tr class="print-total-row">
+          <td colspan="5" style="font-family:'DM Mono',monospace;font-size:.6rem">TOTAL GALERIA</td>
+          <td style="text-align:right;color:${cor}">${BRL(galLocal)}</td>
+        </tr></tfoot>
+      </table>
+    </div>` : ''}
+
+    <!-- Total final -->
+    <div style="background:${cor};color:white;border-radius:4px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;opacity:.8">TOTAL A RECEBER — ${mesLabel}</div>
+        <div style="font-size:.72rem;opacity:.7;margin-top:2px">Pix: disponível fim do mês · Cartão: até ${fmt(dataCartao)}</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700">${BRL(grand)}</div>
+    </div>
+
+    <div class="print-stamp">
+      Art for People · Relatório gerado automaticamente em ${hoje} · Em caso de divergência, entre em contato.
+    </div>
+  </div>`;
+
+  // Inject and print
+  const area = document.getElementById('print-area');
+  area.innerHTML = html;
+  area.style.display = 'block';
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { area.style.display = 'none'; }, 500);
+  }, 200);
+}
+
+// Render PDF buttons after rfac-blocks renders
+function renderPDFBtns() {
+  const mes = repMes === 'all' ? getMesVigente() : repMes;
+  const FC = {Lari:'var(--lari)', Nika:'var(--nika)', 'Silvânia':'var(--silvania)', Tamires:'var(--tamires)'};
+  const el = document.getElementById('pdf-btns');
+  if (!el) return;
+  el.innerHTML = '<span style="font-family:\'DM Mono\',monospace;font-size:.6rem;color:#888;align-self:center;margin-right:4px">Gerar PDF:</span>' +
+    ['Lari','Nika','Silvânia','Tamires'].map(f =>
+      `<button onclick="gerarPDFRepasse('${f}')" class="bto" style="font-size:.62rem;padding:5px 12px;color:${FC[f]};border-color:${FC[f]}">📄 ${f}</button>`
+    ).join('');
+}
+
+
+// ── ESTOQUE ─────────────────────────────────────────────
+function getEstoque(){try{return JSON.parse(localStorage.getItem('afp_estoque')||'[]')}catch{return[]}}
+function setEstoque(a){try{localStorage.setItem('afp_estoque',JSON.stringify(a))}catch{}}
+function getNFs(){try{return JSON.parse(localStorage.getItem('afp_nfs')||'[]')}catch{return[]}}
+function setNFs(a){try{localStorage.setItem('afp_nfs',JSON.stringify(a))}catch{}}
+
+let estFiltro='all', estBusca='';
+let editandoProdIdx=null;
+
+function setEstFiltro(el,f){estFiltro=f;document.querySelectorAll('#tab-estoque .fp').forEach(p=>p.classList.remove('active'));el.classList.add('active');renderEstoque();}
+function setEstBusca(q){estBusca=q.toLowerCase();renderEstoque();}
+
+function renderEstoque(){
+  const prods=getEstoque();
+  const nfs=getNFs();
+
+  // Filtro
+  let filtrados=prods;
+  if(estFiltro==='material') filtrados=prods.filter(p=>p.cat==='material');
+  else if(estFiltro==='galeria') filtrados=prods.filter(p=>p.cat==='galeria');
+  else if(estFiltro==='baixo') filtrados=prods.filter(p=>p.qtd<=(p.min||2));
+  if(estBusca) filtrados=filtrados.filter(p=>p.nome.toLowerCase().includes(estBusca));
+
+  // Cards
+  const totalProdutos=prods.length;
+  const totalCusto=prods.reduce((s,p)=>s+(p.custo||0)*(p.qtd||0),0);
+  const totalValor=prods.reduce((s,p)=>s+(p.preco||0)*(p.qtd||0),0);
+  const baixo=prods.filter(p=>p.qtd<=(p.min||2)).length;
+  const despesas=getDespesasCuradoria();
+  const totalCuradoria=despesas.reduce((s,d)=>s+(d.total||0),0);
+  document.getElementById('est-cards').innerHTML=`
+    <div class="card dk"><div class="cl">Produtos cadastrados</div><div class="cv">${totalProdutos}</div><div class="cs">no estoque</div></div>
+    <div class="card"><div class="cl">Custo total estoque</div><div class="cv" style="color:var(--terracotta)">${BRL(totalCusto)}</div><div class="cs">valor de compra</div></div>
+    <div class="card"><div class="cl">Valor de venda</div><div class="cv" style="color:var(--sage)">${BRL(totalValor)}</div><div class="cs">se vender tudo</div></div>
+    <div class="card"><div class="cl">Despesa curadoria</div><div class="cv" style="color:var(--gold)">${BRL(totalCuradoria)}</div><div class="cs">${despesas.length} itens testados</div></div>
+  `;
+
+  // Tabela curadoria
+  const curEl = document.getElementById('curadoria-table');
+  if (curEl) {
+    curEl.innerHTML = despesas.slice().reverse().map(d=>`<tr>
+      <td class="mono" style="font-size:.72rem">${d.data||'—'}</td>
+      <td class="fw" style="font-size:.76rem">${d.produto}</td>
+      <td style="font-size:.7rem;color:#888">${d.fornecedor||'—'}</td>
+      <td class="tr mono">${d.qtd}</td>
+      <td class="tr mono" style="color:#888">${BRL(d.custoUnit||0)}</td>
+      <td class="tr mono fw" style="color:var(--gold)">${BRL(d.total||0)}</td>
+    </tr>`).join('') || '<tr><td colspan="6" class="empty">Nenhuma despesa de curadoria registrada</td></tr>';
+  }
+
+  // Tabela produtos
+  const catLabel={material:'Material aula',galeria:'Galeria',embalagem:'Embalagem',outros:'Outros'};
+  document.getElementById('est-table').innerHTML=filtrados.map((p,i)=>{
+    const margem=p.preco&&p.custo?((p.preco-p.custo)/p.preco*100).toFixed(0)+'%':'—';
+    const margemCor=p.preco&&p.custo?(p.preco-p.custo)/p.preco>0.3?'var(--sage)':p.preco>p.custo?'var(--gold)':'var(--terracotta)':'#aaa';
+    const baixo=p.qtd<=(p.min||2);
+    return `<tr>
+      <td class="fw" style="font-size:.76rem">${p.nome}</td>
+      <td><span class="badge bx" style="font-size:.55rem">${catLabel[p.cat]||p.cat||'—'}</span></td>
+      <td style="font-size:.68rem;color:#888">${p.fornecedor||'—'}</td>
+      <td class="tr mono fw" style="color:${baixo?'var(--terracotta)':'inherit'}">${p.qtd||0} ${p.unid||'un'}</td>
+      <td class="tr mono" style="color:#888">${BRL(p.custo||0)}</td>
+      <td class="tr mono fw">${p.preco?BRL(p.preco):'<span style="color:#bbb">—</span>'}</td>
+      <td class="tr mono fw" style="color:${margemCor}">${margem}</td>
+      <td><span class="badge ${baixo?'br':'bg'}">${baixo?'Baixo':'OK'}</span></td>
+      <td><span style="cursor:pointer;color:#aaa;font-size:.8rem" onclick="openProdutoForm(${prods.indexOf(p)})">✏️</span></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="9" class="empty">Nenhum produto cadastrado — importe uma NF ou adicione manualmente</td></tr>';
+
+  // Tabela NFs
+  document.getElementById('nf-table').innerHTML=nfs.slice().reverse().map((nf,i)=>`<tr>
+    <td class="mono" style="font-size:.72rem">${nf.data||'—'}</td>
+    <td class="fw" style="font-size:.76rem">${nf.fornecedor}</td>
+    <td style="font-size:.7rem;color:#888">${(nf.itens||[]).length} itens</td>
+    <td class="tr mono">${BRL(nf.subtotal||0)}</td>
+    <td class="tr mono" style="color:#888">${BRL(nf.frete||0)}</td>
+    <td class="tr mono fw" style="color:var(--terracotta)">${BRL(nf.total||0)}</td>
+    <td style="font-size:.65rem;font-family:'DM Mono',monospace;color:#bbb">${nf.numero||''}</td>
+  </tr>`).join('')||'<tr><td colspan="7" class="empty">Nenhuma NF importada ainda</td></tr>';
+}
+
+
+// ── LEITURA DE NF VIA PDF + IA ──────────────────────────
+function handleNFDrop(e){
+  e.preventDefault();
+  document.getElementById('nf-pdf-area').style.borderColor='var(--border)';
+  const file=e.dataTransfer.files[0];
+  if(file&&file.type==='application/pdf') lerNFPDF(file);
+  else alert('Por favor envie um arquivo PDF.');
+}
+
+async function lerNFPDF(file){
+  if(!file) return;
+  window._lastNFFile = file; // store for retry
+  document.getElementById('nf-pdf-label').textContent='📎 '+file.name;
+  document.getElementById('nf-pdf-icon').textContent='⏳';
+  document.getElementById('nf-lendo').style.display='block';
+  document.getElementById('nf-pdf-area').style.pointerEvents='none';
+
+  try {
+    // Convert PDF to base64
+    const base64 = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result.split(',')[1]);
+      r.onerror = () => rej(new Error('Erro ao ler arquivo'));
+      r.readAsDataURL(file);
+    });
+
+    const prompt = `Você é um assistente especializado em leitura de notas fiscais brasileiras.
+Analise esta nota fiscal e extraia TODOS os produtos/itens.
+Retorne APENAS um JSON válido, sem texto adicional, neste formato exato:
+{
+  "fornecedor": "nome do fornecedor/emitente",
+  "numero": "número da NF",
+  "data": "DD/MM/AAAA",
+  "frete": 0,
+  "impostos": 0,
+  "itens": [
+    {
+      "nome": "nome do produto",
+      "qtd": 1,
+      "valorUnitario": 0.00,
+      "valorTotal": 0.00,
+      "cat": "material"
+    }
+  ]
+}
+Para o campo "cat" use: "material" para materiais de arte/escola, "galeria" para produtos de revenda, "embalagem" para embalagens, "outros" para o resto.
+Se não encontrar frete ou impostos, coloque 0.
+Extraia todos os itens da nota, mesmo que sejam muitos.`;
+
+    // Roteado via Apps Script para evitar CORS
+    const cfg = getCfg();
+    if(!cfg.apiUrl) throw new Error('Configure o Apps Script primeiro (botão ⚙)');
+    const resp2 = await fetch(cfg.apiUrl, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'lerNF', pdfBase64: base64 })
+    });
+    const result2 = await resp2.json();
+    if(!result2.ok) throw new Error(result2.error || 'Erro ao processar NF');
+    const nfData = result2.data;
+    if(nfData.fornecedor) document.getElementById('nf-forn').value = nfData.fornecedor;
+    if(nfData.numero) document.getElementById('nf-num').value = nfData.numero;
+    if(nfData.frete) document.getElementById('nf-frete').value = nfData.frete;
+    if(nfData.impostos) document.getElementById('nf-imp').value = nfData.impostos;
+    if(nfData.data){const p=nfData.data.split('/');if(p.length===3)document.getElementById('nf-data').value=p[2]+'-'+p[1]+'-'+p[0];}
+    if(nfData.itens&&nfData.itens.length){
+      nfItens=nfData.itens.map(it=>({nome:it.nome||'',cat:it.cat||'material',qtd:it.qtd||1,valor:it.valorTotal||((it.valorUnitario||0)*(it.qtd||1))}));
+      renderNFItens();
+    }
+
+        document.getElementById('nf-pdf-icon').textContent='✅';
+    document.getElementById('nf-pdf-label').textContent=`✓ ${file.name} — ${(nfData.itens||[]).length} itens encontrados`;
+
+  } catch(e) {
+    document.getElementById('nf-pdf-icon').textContent='❌';
+    document.getElementById('nf-pdf-label').textContent='Erro: '+e.message;
+    // Show retry button if 503/overload
+    if (e.message && (e.message.includes('503') || e.message.includes('UNAVAILABLE') || e.message.includes('high demand'))) {
+      document.getElementById('nf-pdf-label').innerHTML =
+        `Servidor ocupado. <button onclick="lerNFPDF(window._lastNFFile)" style="background:#5C1A2E;color:white;border:none;border-radius:2px;padding:4px 10px;font-size:.65rem;cursor:pointer;margin-left:6px">↻ Tentar novamente</button>`;
+    }
+    console.error(e);
+  } finally {
+    document.getElementById('nf-lendo').style.display='none';
+    document.getElementById('nf-pdf-area').style.pointerEvents='auto';
+    recalcNF();
+  }
+}
+
+// ── NF FORM ─────────────────────────────────────────────
+let nfItens=[];
+
+function openNFForm(){
+  nfItens=[{nome:'',cat:'material',qtd:1,valor:0}];
+  document.getElementById('nf-forn').value='';
+  document.getElementById('nf-data').value=new Date().toISOString().slice(0,10);
+  document.getElementById('nf-num').value='';
+  document.getElementById('nf-frete').value='0';
+  document.getElementById('nf-imp').value='0';
+  document.getElementById('nf-msg').style.display='none';
+  renderNFItens();
+  document.getElementById('m-nf').classList.add('open');
+}
+function closeNFForm(){document.getElementById('m-nf').classList.remove('open');}
+
+function renderNFItens(){
+  const catOpts='<option value="material">Material aula</option><option value="galeria">Galeria</option><option value="embalagem">Embalagem</option><option value="outros">Outros</option>';
+  document.getElementById('nf-itens').innerHTML=nfItens.map((it,i)=>`
+    <div style="display:grid;grid-template-columns:2fr 1fr auto 1fr auto;gap:6px;align-items:end;margin-bottom:6px">
+      <div class="fg" style="margin:0"><label style="font-size:.55rem">Produto</label><input type="text" value="${it.nome}" oninput="nfItens[${i}].nome=this.value" placeholder="Nome do produto" style="width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.72rem;background:white;outline:none"></div>
+      <div class="fg" style="margin:0"><label style="font-size:.55rem">Categoria</label><select onchange="nfItens[${i}].cat=this.value" style="width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.72rem;background:white;outline:none">${catOpts.replace(`value="${it.cat}"`,`value="${it.cat}" selected`)}</select></div>
+      <div class="fg" style="margin:0"><label style="font-size:.55rem">Qtd</label><input type="number" value="${it.qtd}" min="1" oninput="nfItens[${i}].qtd=parseInt(this.value)||1;recalcNF()" style="width:60px;padding:6px 9px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.72rem;background:white;outline:none"></div>
+      <div class="fg" style="margin:0"><label style="font-size:.55rem">Valor total (R$)</label><input type="number" value="${it.valor||''}" min="0" step="0.01" oninput="nfItens[${i}].valor=parseFloat(this.value)||0;recalcNF()" placeholder="0,00" style="width:100%;padding:6px 9px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.72rem;background:white;outline:none"></div>
+      <button onclick="removeItemNF(${i})" style="padding:6px 10px;background:transparent;border:1px solid #ddd;border-radius:3px;cursor:pointer;color:#c00;font-size:.8rem">✕</button>
+    </div>`).join('');
+  recalcNF();
+}
+
+function addItemNF(){nfItens.push({nome:'',cat:'material',qtd:1,valor:0});renderNFItens();}
+function removeItemNF(i){nfItens.splice(i,1);renderNFItens();}
+
+function recalcNF(){
+  const subtotal=nfItens.reduce((s,it)=>s+(it.valor||0),0);
+  const frete=parseFloat(document.getElementById('nf-frete').value)||0;
+  const imp=parseFloat(document.getElementById('nf-imp').value)||0;
+  const total=subtotal+frete+imp;
+  document.getElementById('nf-total-preview').textContent=BRL(total);
+}
+
+function salvarNF(){
+  const forn=document.getElementById('nf-forn').value.trim();
+  if(!forn){document.getElementById('nf-msg').style.display='block';document.getElementById('nf-msg').textContent='Informe o fornecedor.';document.getElementById('nf-msg').style.background='#FDDEDE';document.getElementById('nf-msg').style.color='#900';return;}
+  const itensValidos=nfItens.filter(it=>it.nome&&it.valor>0);
+  if(!itensValidos.length){document.getElementById('nf-msg').style.display='block';document.getElementById('nf-msg').textContent='Adicione pelo menos um item com nome e valor.';document.getElementById('nf-msg').style.background='#FDDEDE';document.getElementById('nf-msg').style.color='#900';return;}
+
+  const frete=parseFloat(document.getElementById('nf-frete').value)||0;
+  const imp=parseFloat(document.getElementById('nf-imp').value)||0;
+  const subtotal=itensValidos.reduce((s,it)=>s+(it.valor||0),0);
+  const total=subtotal+frete+imp;
+  const rateioExtra=subtotal>0?(frete+imp)/subtotal:0;
+
+  // Salva NF
+  const nfs=getNFs();
+  const nf={
+    fornecedor:forn,
+    data:document.getElementById('nf-data').value,
+    numero:document.getElementById('nf-num').value,
+    frete, impostos:imp, subtotal, total,
+    itens:itensValidos,
+    salvoEm:new Date().toISOString(),
+  };
+  nfs.push(nf);
+  setNFs(nfs);
+
+  // Atualiza estoque
+  const estoque=getEstoque();
+  itensValidos.forEach(it=>{
+    const custoReal=it.qtd>0?(it.valor/it.qtd)*(1+rateioExtra):0;
+    const idx=estoque.findIndex(p=>p.nome.toLowerCase()===it.nome.toLowerCase()&&p.fornecedor===forn);
+    if(idx>=0){
+      // Produto já existe — atualiza qtd e recalcula custo médio
+      const p=estoque[idx];
+      const qtdTotal=(p.qtd||0)+it.qtd;
+      const custoMedio=((p.custo||0)*(p.qtd||0)+custoReal*it.qtd)/qtdTotal;
+      estoque[idx].qtd=qtdTotal;
+      estoque[idx].custo=Math.round(custoMedio*100)/100;
+    } else {
+      estoque.push({
+        nome:it.nome, cat:it.cat, fornecedor:forn,
+        qtd:it.qtd, min:2, unid:'un',
+        custo:Math.round(custoReal*100)/100,
+        preco:null, obs:'',
+        salvoEm:new Date().toISOString(),
+      });
+    }
+  });
+  setEstoque(estoque);
+
+  document.getElementById('nf-msg').style.display='block';
+  document.getElementById('nf-msg').style.background='#D4EDDA';
+  document.getElementById('nf-msg').style.color='#2D6A4F';
+  document.getElementById('nf-msg').textContent='✓ NF salva! '+itensValidos.length+' produto(s) atualizados no estoque.';
+  setTimeout(()=>{closeNFForm();renderEstoque();},1200);
+}
+
+// ── PRODUTO FORM ─────────────────────────────────────────
+function openProdutoForm(idx){
+  const prods=getEstoque();
+  editandoProdIdx=(idx!==null&&idx!==undefined)?idx:null;
+  const p=editandoProdIdx!==null?prods[editandoProdIdx]:null;
+  document.getElementById('m-prod-titulo').textContent=p?'Editar Produto':'Novo Produto';
+  document.getElementById('pr-nome').value=p?p.nome:'';
+  document.getElementById('pr-cat').value=p?p.cat:'';
+  document.getElementById('pr-forn').value=p?p.fornecedor:'';
+  document.getElementById('pr-qtd').value=p?p.qtd:0;
+  document.getElementById('pr-min').value=p?(p.min||2):2;
+  document.getElementById('pr-custo').value=p?p.custo:'';
+  document.getElementById('pr-preco').value=p?p.preco:'';
+  document.getElementById('pr-unid').value=p?(p.unid||'un'):'un';
+  document.getElementById('pr-obs').value=p?p.obs:'';
+  document.getElementById('pr-uso-qtd').value=0;
+  document.getElementById('pr-uso-custo').textContent='R$ 0,00';
+  document.getElementById('pr-del').style.display=p?'inline-block':'none';
+  document.getElementById('pr-msg').style.display='none';
+  document.getElementById('pr-ia-result').textContent='Preencha o nome e custo do produto para gerar sugestão.';
+  document.getElementById('pr-sug-label').textContent='';
+  calcMargem();
+  document.getElementById('m-produto').classList.add('open');
+}
+
+function calcUsoCusto() {
+  const qtd   = parseInt(document.getElementById('pr-uso-qtd').value) || 0;
+  const custo = parseFloat(document.getElementById('pr-custo').value) || 0;
+  const total = qtd * custo;
+  document.getElementById('pr-uso-custo').textContent = BRL(total);
+}
+
+function getDespesasCuradoria() {
+  try { return JSON.parse(localStorage.getItem('afp_curadoria') || '[]'); } catch { return []; }
+}
+function setDespesasCuradoria(a) {
+  try { localStorage.setItem('afp_curadoria', JSON.stringify(a)); } catch {}
+}
+
+function closeProdutoForm(){document.getElementById('m-produto').classList.remove('open');}
+
+function calcMargem(){
+  const custo=parseFloat(document.getElementById('pr-custo').value)||0;
+  const preco=parseFloat(document.getElementById('pr-preco').value)||0;
+  const el=document.getElementById('pr-margem');
+  if(custo>0&&preco>0){
+    const m=((preco-custo)/preco*100).toFixed(0);
+    const cor=m>=30?'var(--sage)':m>0?'var(--gold)':'var(--terracotta)';
+    el.innerHTML=`<span style="color:${cor}">${m}%</span> <span style="font-size:.65rem;color:#888;font-family:'DM Mono',monospace">(${BRL(preco-custo)} de lucro)</span>`;
+  } else { el.textContent='—'; }
+}
+
+function sugerirPreco(){
+  const custo=parseFloat(document.getElementById('pr-custo').value)||0;
+  if(custo>0){
+    const sug=Math.ceil(custo*2.2/5)*5; // 2.2x arredondado para R$5
+    if(!document.getElementById('pr-preco').value){
+      document.getElementById('pr-preco').value=sug;
+      document.getElementById('pr-sug-label').textContent='(sugerido 2.2x)';
+      calcMargem();
+    }
+  }
+}
+
+async function buscarSugestaoIA(){
+  const nome=document.getElementById('pr-nome').value.trim();
+  const custo=parseFloat(document.getElementById('pr-custo').value)||0;
+  if(!nome){alert('Informe o nome do produto primeiro.');return;}
+  const el=document.getElementById('pr-ia-result');
+  el.textContent='⏳ Consultando…';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:400,
+        messages:[{role:'user',content:`Sou dona de uma escola de arte e galeria no Brasil (Maringá/PR). Quero vender o produto: "${nome}"${custo>0?`, com custo unitário de R$ ${custo.toFixed(2)}`:''}. Me dê: 1) faixa de preço praticado em lojas online brasileiras para este produto; 2) preço sugerido de venda levando em conta margem saudável para revenda em escola de arte/galeria física; 3) justificativa em 1 linha. Seja direto e prático. Responda em português.`}]
+      })
+    });
+    const data=await res.json();
+    const txt=data.content&&data.content[0]?data.content[0].text:'Não foi possível obter sugestão.';
+    el.innerHTML=txt.replace(/\n/g,'<br>');
+    // Extract suggested price if mentioned
+    const match=txt.match(/R\$\s*([\d.,]+)/g);
+    if(match&&match.length>=1){
+      const lastPrice=match[match.length-1].replace('R$','').replace('.','').replace(',','.').trim();
+      const price=parseFloat(lastPrice);
+      if(price>0){
+        document.getElementById('pr-preco').value=price.toFixed(2);
+        document.getElementById('pr-sug-label').textContent='(sugerido pela IA)';
+        calcMargem();
+      }
+    }
+  }catch(e){el.textContent='Erro ao consultar IA: '+e.message;}
+}
+
+function salvarProduto(){
+  const nome=document.getElementById('pr-nome').value.trim();
+  const cat=document.getElementById('pr-cat').value;
+  if(!nome){document.getElementById('pr-msg').style.display='block';document.getElementById('pr-msg').style.background='#FDDEDE';document.getElementById('pr-msg').style.color='#900';document.getElementById('pr-msg').textContent='Informe o nome do produto.';return;}
+  const prods=getEstoque();
+  const usoQtd   = parseInt(document.getElementById('pr-uso-qtd').value) || 0;
+  const custUnit  = parseFloat(document.getElementById('pr-custo').value) || 0;
+  const usoCusto  = Math.round(usoQtd * custUnit * 100) / 100;
+  const qtdTotal  = parseInt(document.getElementById('pr-qtd').value) || 0;
+  const qtdVenda  = Math.max(0, qtdTotal - usoQtd);
+
+  const prod={
+    nome, cat,
+    fornecedor:document.getElementById('pr-forn').value.trim(),
+    qtd: qtdVenda,
+    qtdUsoInterno: usoQtd,
+    min:parseInt(document.getElementById('pr-min').value)||2,
+    custo: custUnit,
+    preco:parseFloat(document.getElementById('pr-preco').value)||null,
+    unid:document.getElementById('pr-unid').value,
+    obs:document.getElementById('pr-obs').value.trim(),
+    salvoEm:new Date().toISOString(),
+  };
+  if(editandoProdIdx!==null) prods[editandoProdIdx]=prod;
+  else prods.push(prod);
+  setEstoque(prods);
+
+  // Registra despesa de curadoria se houver uso interno
+  if (usoQtd > 0 && usoCusto > 0) {
+    const despesas = getDespesasCuradoria();
+    despesas.push({
+      produto: nome,
+      fornecedor: document.getElementById('pr-forn').value.trim(),
+      qtd: usoQtd,
+      custoUnit: custUnit,
+      total: usoCusto,
+      data: new Date().toISOString().slice(0,10),
+      tipo: 'Curadoria / Teste', tipoBaixa: 'curadoria',
+      salvoEm: new Date().toISOString(),
+    });
+    setDespesasCuradoria(despesas);
+  }
+  document.getElementById('pr-msg').style.display='block';
+  document.getElementById('pr-msg').style.background='#D4EDDA';
+  document.getElementById('pr-msg').style.color='#2D6A4F';
+  document.getElementById('pr-msg').textContent='✓ Produto salvo!';
+  setTimeout(()=>{closeProdutoForm();renderEstoque();},900);
+}
+
+function deletarProduto(){
+  if(editandoProdIdx===null)return;
+  if(!confirm('Excluir este produto?'))return;
+  const prods=getEstoque();
+  prods.splice(editandoProdIdx,1);
+  setEstoque(prods);
+  closeProdutoForm();renderEstoque();
+}
+
+// ── AGENDA ─────────────────────────────────────────────
+// Storage helpers para agenda (persiste no localStorage)
+function getAg(){try{return JSON.parse(localStorage.getItem('afp_agenda')||'{}')}catch{return{}}}
+function setAg(o){try{localStorage.setItem('afp_agenda',JSON.stringify(o))}catch{}}
+function getTurmas(){try{return JSON.parse(localStorage.getItem('afp_turmas')||'[]')}catch{return[]}}
+function setTurmas(a){try{localStorage.setItem('afp_turmas',JSON.stringify(a))}catch{}}
+
+const MESES_NOME=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let agAno=new Date().getFullYear(), agMes=new Date().getMonth(); // 0-based
+let editandoAulaKey=null;
+let editandoAulaIdx=null; // index within the day array
+
+function agMesAnterior(){if(agMes===0){agMes=11;agAno--;}else agMes--;renderAgenda();}
+function agMesProximo(){if(agMes===11){agMes=0;agAno++;}else agMes++;renderAgenda();}
+
+function renderAgenda(){
+  const ag=getAg();
+  const turmas=getTurmas();
+  document.getElementById('ag-titulo').textContent=MESES_NOME[agMes]+' '+agAno;
+
+  // Cards resumo
+  const aulasDoMes=Object.entries(ag)
+    .filter(([k])=>k.startsWith(`${agAno}-${String(agMes+1).padStart(2,'0')}-`))
+    .flatMap(([,v])=>Array.isArray(v)?v:[v]);
+  const diasComAula=Object.entries(ag)
+    .filter(([k])=>k.startsWith(`${agAno}-${String(agMes+1).padStart(2,'0')}-`)).length;
+  const totalHoras=aulasDoMes.reduce((s,a)=>s+(a.horas||0),0);
+  const totalValor=aulasDoMes.reduce((s,a)=>s+(a.horas||0)*(a.valorH||0),0);
+  const totalPresenca=aulasDoMes.reduce((s,a)=>s+(a.presenca||[]).length,0);
+  document.getElementById('ag-cards').innerHTML=`
+    <div class="card dk"><div class="cl">Aulas no mês</div><div class="cv">${aulasDoMes.length}</div><div class="cs">dias com aula</div></div>
+    <div class="card"><div class="cl">Total horas</div><div class="cv" style="color:var(--terracotta)">${totalHoras}h</div><div class="cs">horas lecionadas</div></div>
+    <div class="card"><div class="cl">Total horas aula (R$)</div><div class="cv" style="color:var(--sage)">${BRL(totalValor)}</div><div class="cs">facilitadoras</div></div>
+    <div class="card"><div class="cl">Presenças</div><div class="cv" style="color:var(--gold)">${totalPresenca}</div><div class="cs">aluna × aula</div></div>
+  `;
+
+  // Calendário
+  const primeiroDia=new Date(agAno,agMes,1).getDay();
+  const diasNoMes=new Date(agAno,agMes+1,0).getDate();
+  const hoje=new Date();
+  let cells='';
+  for(let i=0;i<primeiroDia;i++) cells+=`<div class="ag-day outro-mes"></div>`;
+  for(let d=1;d<=diasNoMes;d++){
+    const key=`${agAno}-${String(agMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    // Support array of aulas per day
+    const aulaRaw=ag[key];
+    const aulas=Array.isArray(aulaRaw)?aulaRaw:(aulaRaw?[aulaRaw]:[]);
+    const isHoje=hoje.getFullYear()===agAno&&hoje.getMonth()===agMes&&hoje.getDate()===d;
+    const cls=['ag-day',aulas.length?'tem-aula':'',isHoje?'hoje':''].join(' ');
+    const chips=aulas.map((a,ai)=>`
+      <div class="ag-aula-chip" style="background:${turmaColor(a.turma)};color:white;cursor:pointer" onclick="event.stopPropagation();openDiaForm('${key}',${ai})">${a.turma||'Aula'}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:.52rem;color:#666">${a.horas}h · ${BRL((a.horas||0)*(a.valorH||0))}</div>`).join('');
+    const addBtn=`<div style="font-size:.6rem;color:#bbb;margin-top:2px;text-align:center">＋ aula</div>`;
+    cells+=`<div class="${cls}" onclick="openDiaForm('${key}',null)">
+      <div class="ag-day-num">${d}</div>${chips}${aulas.length?addBtn:''}</div>`;
+  }
+  document.getElementById('ag-cal').innerHTML=cells;
+
+  // Lista
+  const prefix=`${agAno}-${String(agMes+1).padStart(2,'0')}-`;
+  const linhas=Object.entries(ag)
+    .filter(([k])=>k.startsWith(prefix))
+    .sort(([a],[b])=>a.localeCompare(b))
+    .flatMap(([k,v])=>{
+      const arr=Array.isArray(v)?v:[v];
+      const [,,dd]=k.split('-');
+      return arr.map((a,ai)=>{
+        const total=(a.horas||0)*(a.valorH||0);
+        return `<tr>
+          <td class="mono">${dd}/${String(agMes+1).padStart(2,'0')}/${agAno}</td>
+          <td><span class="badge" style="background:${typeof turmaColor==='function'?turmaColor(a.turma):'#888'}22;color:${typeof turmaColor==='function'?turmaColor(a.turma):'#888'}">${a.turma||'—'}</span></td>
+          <td style="font-size:.75rem">${a.facilitadora||'—'}</td>
+          <td class="tr mono">${a.horas||0}h</td>
+          <td class="tr mono">${BRL(a.valorH||0)}</td>
+          <td class="tr mono fw" style="color:var(--terracotta)">${BRL(total)}</td>
+          <td style="font-size:.7rem">${(a.presenca||[]).slice(0,3).join(', ')}${(a.presenca||[]).length>3?' +'+((a.presenca||[]).length-3):''}</td>
+          <td><span style="cursor:pointer;color:#aaa;font-size:.8rem" onclick="openDiaForm('${k}',${ai})">✏️</span></td>
+        </tr>`;
+      });
+    }).join('');
+  document.getElementById('ag-lista').innerHTML=linhas||'<tr><td colspan="8" class="empty">Nenhuma aula registrada neste mês</td></tr>';
+}
+
+function turmaColor(nome){
+  const turmas=getTurmas();
+  const t=turmas.find(t=>t.nome===nome);
+  if(t&&t.cor) return t.cor;
+  const cores=['#6B8C6E','#C4603A','#C9A84C','#7B6FA0','#4A7F8A','#A0614A'];
+  const i=Math.abs((nome||'').split('').reduce((s,c)=>s+c.charCodeAt(0),0))%cores.length;
+  return cores[i];
+}
+
+function openDiaForm(key, idx){
+  const ag=getAg();
+  // Support array storage
+  const dayData=key&&ag[key]?ag[key]:null;
+  const dayArr=dayData?(Array.isArray(dayData)?dayData:[dayData]):[];
+  const aula=(idx!==null&&idx!==undefined&&dayArr[idx])?dayArr[idx]:null;
+  editandoAulaKey=key||null;
+  editandoAulaIdx=(idx!==null&&idx!==undefined)?idx:null;
+
+  // Preenche data
+  if(key){
+    document.getElementById('ad-data').value=key;
+    document.getElementById('m-dia-titulo').textContent=aula?'Editar Aula':'Nova Aula neste dia';
+  } else {
+    const hj=new Date();
+    document.getElementById('ad-data').value=hj.toISOString().slice(0,10);
+    document.getElementById('m-dia-titulo').textContent='Registrar Aula';
+  }
+
+  // Preenche campos se editando
+  const turmas=getTurmas();
+  const sel=document.getElementById('ad-turma');
+  sel.innerHTML='<option value="">Selecione…</option>'+turmas.map(t=>`<option value="${t.nome}" ${aula&&aula.turma===t.nome?'selected':''}>${t.nome}</option>`).join('');
+
+  if(aula){
+    document.getElementById('ad-fac').value=aula.facilitadora||'';
+    document.getElementById('ad-horas').value=aula.horas||2;
+    document.getElementById('ad-valorh').value=aula.valorH||40;
+    document.getElementById('ad-obs').value=aula.obs||'';
+    document.getElementById('ad-del').style.display='inline-block';
+  } else {
+    document.getElementById('ad-fac').value='';
+    document.getElementById('ad-horas').value=2;
+    document.getElementById('ad-valorh').value=40;
+    document.getElementById('ad-obs').value='';
+    document.getElementById('ad-del').style.display='none';
+  }
+  calcTotalHoras();
+  const turmaNome = aula ? aula.turma : document.getElementById('ad-turma').value;
+  renderPresenca(aula?aula.presenca:null, turmaNome);
+  document.getElementById('ad-msg').style.display='none';
+  document.getElementById('m-dia').classList.add('open');
+}
+
+function onTurmaChange(){
+  const nome=document.getElementById('ad-turma').value;
+  const isAvulsa = nome === '__avulsa__';
+  const panel = document.getElementById('ad-avulsa-panel');
+  const facInput = document.getElementById('ad-fac');
+
+  panel.style.display = isAvulsa ? 'block' : 'none';
+  facInput.readOnly = !isAvulsa;
+  facInput.style.background = isAvulsa ? 'white' : '#f9f9f9';
+  facInput.style.color = isAvulsa ? 'var(--ink)' : '#888';
+
+  if (!isAvulsa) {
+    const turmas=getTurmas();
+    const t=turmas.find(t=>t.nome===nome);
+    if(t){
+      facInput.value=t.facilitadora||'';
+      document.getElementById('ad-horas').value=t.duracao||2;
+      document.getElementById('ad-valorh').value=t.valorH||40;
+      calcTotalHoras();
+    }
+    renderPresenca(null, nome);
+  } else {
+    facInput.value='';
+    renderPresenca(null, null);
+  }
+}
+
+function onAvFacChange() {
+  const fac = document.getElementById('ad-av-fac').value;
+  document.getElementById('ad-fac').value = fac;
+  const pcts = {Lari:10, Nika:10, 'Silvânia':50, Tamires:0};
+  const pctEl = document.getElementById('ad-av-pct');
+  if (fac && !pctEl.value) pctEl.value = pcts[fac] ?? 10;
+  // Auto-fill valor padrão por técnica
+  const tec = (document.getElementById('ad-av-tecnica')||{}).value||'';
+  autoFillCustoAvulsa(tec);
+  calcAvulsa();
+}
+
+function autoFillCustoAvulsa(tec) {
+  const custoEl = document.getElementById('ad-av-custo-mat');
+  if (!custoEl) return;
+  const key = (tec||'').toLowerCase().trim();
+  if (CUSTOS_MATERIAL[key] !== undefined) {
+    custoEl.value = CUSTOS_MATERIAL[key];
+  }
+}
+
+function calcAvulsa() {
+  const valor    = parseFloat(document.getElementById('ad-av-valor').value) || 0;
+  const pct      = parseFloat(document.getElementById('ad-av-pct').value) || 0;
+  const custoMat = parseFloat((document.getElementById('ad-av-custo-mat')||{}).value) || 0;
+  const npres    = document.querySelectorAll('#ad-presenca input:checked').length;
+  const liquido  = Math.max(0, valor - custoMat);
+  const totalRep = liquido * npres * (pct / 100);
+  const el = document.getElementById('ad-av-preview');
+  if (el) el.textContent = 'R$ ' + totalRep.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const infoEl = document.getElementById('ad-av-liquido-info');
+  if (infoEl) infoEl.textContent = custoMat > 0
+    ? 'Líquido: '+BRL(liquido)+' ('+BRL(valor)+' - '+BRL(custoMat)+' mat.) × '+pct+'% × '+npres+' pessoas'
+    : '';
+}
+
+function calcTotalHoras(){
+  const h=parseFloat(document.getElementById('ad-horas').value)||0;
+  const v=parseFloat(document.getElementById('ad-valorh').value)||0;
+  document.getElementById('ad-total-preview').textContent=BRL(h*v);
+}
+
+function getAlunasDaTurma(nomeTurma) {
+  if (!nomeTurma) return [];
+  const nLower = nomeTurma.toLowerCase().trim();
+
+  // Normaliza string para comparação (remove acentos, minúscula)
+  const norm = s => (s||'').toLowerCase().trim()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+  const nNorm = norm(nomeTurma);
+
+  // 1. Match exato
+  let grupo = D.grupos.find(g => norm(g.nome) === nNorm);
+
+  // 2. Turma tem grupAsaas salvo (vínculo manual)
+  if (!grupo) {
+    const turmas = getTurmas();
+    const t = turmas.find(t => norm(t.nome) === nNorm);
+    if (t && t.grupoAsaas) {
+      grupo = D.grupos.find(g => norm(g.nome) === norm(t.grupoAsaas));
+    }
+  }
+
+  // 3. Match por palavras-chave: técnica + horário
+  // Ex: "Aquarela - Sábado 16h" → extrai ["aquarela","sabado","16h"]
+  if (!grupo) {
+    const palavras = nNorm.split(/[\s\-–,]+/).filter(p => p.length > 2);
+    grupo = D.grupos.find(g => {
+      const gNorm = norm(g.nome);
+      // todas as palavras significativas da turma estão no grupo
+      return palavras.every(p => gNorm.includes(p));
+    });
+  }
+
+  // 4. Match parcial simples (técnica principal)
+  if (!grupo) {
+    const tecnicas = ['aquarela','guache','pintura','lapis','lapis de cor'];
+    const tecnica = tecnicas.find(t => nNorm.includes(t));
+    if (tecnica) {
+      // Pega todos grupos da mesma técnica
+      const matches = D.grupos.filter(g => norm(g.nome).includes(tecnica));
+      if (matches.length === 1) grupo = matches[0]; // só um grupo da técnica
+    }
+  }
+
+  if (grupo && grupo.alunas && grupo.alunas.length) {
+    return grupo.alunas.map(a => a.nome);
+  }
+
+  // 5. Alunas cadastradas manualmente
+  const turmas = getTurmas();
+  const t = turmas.find(t => norm(t.nome) === nNorm);
+  if (t && t.alunas && t.alunas.length) return t.alunas;
+
+  return [];
+}
+
+function renderPresenca(selecionadas, nomeTurma) {
+  const alunas = nomeTurma ? getAlunasDaTurma(nomeTurma) : [];
+  const presSet = new Set(selecionadas || []);
+  const div = document.getElementById('ad-presenca');
+
+  if (alunas.length === 0) {
+    div.innerHTML = `<div style="font-family:'DM Mono',monospace;font-size:.65rem;color:#bbb;padding:8px 0">Selecione uma turma para carregar as alunas.</div>`;
+    atualizaContPresenca();
+    return;
+  }
+
+  const labelHdr = `<div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:6px;grid-column:1/-1">Alunas da turma — desmarque quem faltou</div>`;
+  const chips = alunas.map(nome => {
+    const pres = selecionadas ? presSet.has(nome) : true;
+    const nm = nome.split(' ').slice(0,2).join(' ');
+    return `<label class="pres-chip ${pres?'presente':''}"><input type="checkbox" value="${nome}" ${pres?'checked':''} onchange="togglePresenca(this)"> ${nm}</label>`;
+  }).join('');
+  div.innerHTML = labelHdr + chips;
+  atualizaContPresenca();
+}
+
+function adicionarAvulsa() {
+  const inp = document.getElementById('ad-avulsa-nome');
+  const nome = inp.value.trim();
+  if (!nome) return;
+  const div = document.getElementById('ad-presenca');
+  // Verifica se já existe
+  if ([...div.querySelectorAll('input')].some(i => i.value === nome)) {
+    inp.value = ''; return;
+  }
+  const chip = document.createElement('label');
+  chip.className = 'pres-chip presente';
+  chip.style.border = '1.5px dashed var(--gold)';
+  chip.innerHTML = `<input type="checkbox" value="${nome}" checked onchange="togglePresenca(this)"> ${nome.split(' ').slice(0,2).join(' ')} <span style="font-size:.55rem;color:var(--gold)">(avulsa)</span>`;
+  chip.querySelector('input').addEventListener('change', function(){ togglePresenca(this); });
+  div.appendChild(chip);
+  inp.value = '';
+  atualizaContPresenca();
+}
+
+function togglePresenca(cb){
+  const lbl=cb.closest('.pres-chip');
+  if(cb.checked) lbl.classList.add('presente'); else lbl.classList.remove('presente');
+  atualizaContPresenca();
+}
+
+function atualizaContPresenca(){
+  const total=document.querySelectorAll('#ad-presenca input:checked').length;
+  document.getElementById('ad-pres-count').textContent=total>0?total+' presentes':'';
+}
+
+function mostrarTodasAlunas(){
+  // Adiciona alunas da planilha também
+  const daPlanilha=D.lancamentos.map(l=>l.cliente).filter((n,i,a)=>n&&a.indexOf(n)===i);
+  const jaExistem=new Set([...document.querySelectorAll('#ad-presenca input')].map(i=>i.value));
+  daPlanilha.filter(n=>!jaExistem.has(n)).forEach(nome=>{
+    const div=document.getElementById('ad-presenca');
+    div.innerHTML+=`<label class="pres-chip">
+      <input type="checkbox" value="${nome}" onchange="togglePresenca(this)"> ${nome.split(' ').slice(0,2).join(' ')}
+    </label>`;
+  });
+}
+
+function closeDiaForm(){document.getElementById('m-dia').classList.remove('open');}
+
+function salvarAula(){
+  const data=document.getElementById('ad-data').value;
+  const turma=document.getElementById('ad-turma').value;
+  const horas=parseFloat(document.getElementById('ad-horas').value);
+  const valorH=parseFloat(document.getElementById('ad-valorh').value);
+  if(!data){showAgMsg('error','Informe a data.');return;}
+  if(!turma){showAgMsg('error','Selecione a turma ou Avulsa/Oficina.');return;}
+  if(!horas||horas<=0){showAgMsg('error','Informe a duração.');return;}
+
+  const presenca=[...document.querySelectorAll('#ad-presenca input:checked')].map(i=>i.value);
+  const fac=document.getElementById('ad-fac').value;
+  const obs=document.getElementById('ad-obs').value;
+
+  // Dados extras para aula avulsa
+  let avulsa = null;
+  if (turma === '__avulsa__') {
+    const nomeEv = document.getElementById('ad-av-nome').value.trim();
+    const valorAv = parseFloat(document.getElementById('ad-av-valor').value) || 0;
+    const pctAv   = parseFloat(document.getElementById('ad-av-pct').value) || 0;
+    avulsa = {
+      nomeEvento: nomeEv || 'Aula avulsa',
+      valorPorPessoa: valorAv,
+      pct: pctAv,
+      totalPessoas: presenca.length,
+      repasseTotal: valorAv * presenca.length * (pctAv / 100),
+    };
+  }
+
+  const ag=getAg();
+  const turmaLabel = turma === '__avulsa__' ? (avulsa ? avulsa.nomeEvento : 'Avulsa') : turma;
+  const novaAula={
+    turma: turmaLabel,
+    turmaKey: turma,
+    facilitadora:fac, horas, valorH, presenca, obs,
+    avulsa,
+    salvoEm:new Date().toISOString()
+  };
+  // Ensure array storage
+  const existing=ag[data];
+  const arr=Array.isArray(existing)?[...existing]:(existing?[existing]:[]);
+  if(editandoAulaIdx!==null&&arr[editandoAulaIdx]){
+    arr[editandoAulaIdx]=novaAula; // update existing
+  } else {
+    arr.push(novaAula); // add new
+  }
+  ag[data]=arr;
+  setAg(ag);
+
+  // Se for avulsa, salva cada aluno na planilha também
+  if (turma === '__avulsa__' && avulsa && presenca.length > 0) {
+    showAgMsg('ok','✓ Aula salva! Enviando para a planilha…');
+    salvarAvulsasNaPlanilha(data, avulsa, presenca, fac).then(function(ok) {
+      showAgMsg(ok ? 'ok' : 'error',
+        ok ? '✓ Aula salva e lançada na planilha!' : '✓ Local salvo (erro na planilha — verifique conexão)');
+      setTimeout(function(){closeDiaForm();renderAgenda();if(typeof renderHome==='function')renderHome();if(ok)loadAll();},1200);
+    });
+  } else {
+    showAgMsg('ok','✓ Aula salva!');
+    setTimeout(function(){closeDiaForm();renderAgenda();if(typeof renderHome==='function')renderHome();},900);
+  }
+}
+
+async function salvarAvulsasNaPlanilha(dataAula, avulsa, presenca, fac) {
+  const cfg = getCfg();
+  if (!cfg.apiUrl) return false;
+  try {
+    const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    const partes = dataAula.split('-');
+    const mesLabel = meses[parseInt(partes[1])-1] + '/' + partes[0].slice(2);
+    const pcts = {Lari:0.10, Nika:0.10, 'Silvânia':0.50, Tamires:0};
+    const pct = avulsa.pct ? avulsa.pct/100 : (pcts[fac] || 0.10);
+
+    const promises = presenca.map(function(aluno) {
+      return fetch(cfg.apiUrl, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'addLancamento',
+          mes: mesLabel,
+          cliente: aluno,
+          tecnica: avulsa.nomeEvento || 'Aula avulsa',
+          facilitadora: fac,
+          plano: 'avulsa',
+          forma: 'A definir',
+          valor: avulsa.valorPorPessoa || 0,
+          pct: pct,
+          repasse: Math.round(((avulsa.valorLiquido !== undefined ? avulsa.valorLiquido : avulsa.valorPorPessoa) || 0) * pct * 100) / 100,
+          status: 'Pendente',
+        })
+      }).then(function(r){ return r.json(); });
+    });
+    const results = await Promise.all(promises);
+    return results.every(function(r){ return r.ok; });
+  } catch(e) {
+    console.error('Erro avulsas planilha:', e);
+    return false;
+  }
+}
+
+function deletarAula(){
+  if(!editandoAulaKey) return;
+  if(!confirm('Excluir esta aula?')) return;
+  const ag=getAg();
+  const existing=ag[editandoAulaKey];
+  if(Array.isArray(existing)&&editandoAulaIdx!==null){
+    existing.splice(editandoAulaIdx,1);
+    if(existing.length===0) delete ag[editandoAulaKey];
+    else ag[editandoAulaKey]=existing;
+  } else {
+    delete ag[editandoAulaKey];
+  }
+  setAg(ag);
+  closeDiaForm();
+  renderAgenda();
+}
+
+function showAgMsg(type,msg){
+  const el=document.getElementById('ad-msg');
+  el.style.display='block';
+  el.style.background=type==='ok'?'#D4EDDA':'#FDDEDE';
+  el.style.color=type==='ok'?'#2D6A4F':'#900';
+  el.style.border=type==='ok'?'1px solid #C3E6CB':'1px solid #f5c6cb';
+  el.textContent=msg;
+}
+
+// ── GERENCIAR TURMAS ────────────────────────────────────
+function openTurmas(){
+  // Populate ASAAS groups dropdown
+  const sel = document.getElementById('nt-grupo-asaas');
+  if (sel && D.grupos && D.grupos.length) {
+    sel.innerHTML = '<option value="">Detectar automaticamente pelo nome</option>' +
+      D.grupos.map(g => `<option value="${g.nome}">${g.nome} (${(g.alunas||[]).length} alunas)</option>`).join('');
+  }
+  renderTurmasList();
+  // Sugestão do ASAAS
+  const tecnicas=[...new Set(D.lancamentos.map(l=>l.tecnica).filter(Boolean))];
+  const sugestoes=tecnicas.map(t=>{
+    const fac=D.lancamentos.find(l=>l.tecnica===t)?.facilitadora||'';
+    return `${t} (${fac})`;
+  });
+  // Show ASAAS grupos with aluna count
+  if (D.grupos && D.grupos.length) {
+    const grupoText = D.grupos.map(g => g.nome + ' (' + g.alunas.length + ' alunas)').join(' · ');
+    document.getElementById('asaas-sugestao').textContent = grupoText;
+    // Show import button
+    const impEl = document.getElementById('asaas-import-btn');
+    if (impEl) impEl.style.display = 'inline-block';
+  } else {
+    document.getElementById('asaas-sugestao').textContent = sugestoes.length ?
+      sugestoes.join(' · ') : 'Carregue os dados primeiro (botão ↻)';
+  }
+  document.getElementById('m-turmas').classList.add('open');
+}
+
+
+function importarGruposASAAS() {
+  if (!D.grupos || !D.grupos.length) { alert('Nenhum grupo encontrado no ASAAS.'); return; }
+  const turmas = getTurmas();
+  let adicionados = 0;
+  D.grupos.forEach(function(g) {
+    if (!turmas.find(function(t){ return t.nome === g.nome; })) {
+      turmas.push({
+        nome: g.nome,
+        facilitadora: '',
+        dias: '',
+        horario: '',
+        duracao: 2,
+        valorH: 40,
+        alunas: g.alunas.map(function(a){ return a.nome; }),
+      });
+      adicionados++;
+    }
+  });
+  setTurmas(turmas);
+  renderTurmasList();
+  alert(adicionados + ' turma(s) importada(s) do ASAAS!');
+}
+
+function closeTurmas(){document.getElementById('m-turmas').classList.remove('open');}
+
+function renderTurmasList(){
+  const turmas=getTurmas();
+  if(!turmas.length){
+    document.getElementById('turmas-lista').innerHTML='<div style="font-family:\'DM Mono\',monospace;font-size:.7rem;color:#bbb;padding:10px 0">Nenhuma turma cadastrada ainda.</div>';
+    return;
+  }
+  document.getElementById('turmas-lista').innerHTML=`<table style="width:100%;font-size:.75rem;margin-bottom:4px">
+    <thead><tr><th>Turma</th><th>Facilitadora</th><th>Dias</th><th>Horário</th><th class="tr">Dur.</th><th class="tr">R$/h</th><th>Grupo ASAAS</th><th></th></tr></thead>
+    <tbody>${turmas.map((t,i)=>`<tr>
+      <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${turmaColor(t.nome)};margin-right:6px"></span>${t.nome}</td>
+      <td>${t.facilitadora}</td><td style="font-size:.68rem;color:#888">${t.dias||'—'}</td>
+      <td style="font-size:.68rem;color:#888">${t.horario||'—'}</td>
+      <td class="tr mono">${t.duracao||2}h</td>
+      <td class="tr mono">${BRL(t.valorH||40)}</td>
+      <td style="font-size:.62rem;color:${t.grupoAsaas?'var(--sage)':'#bbb'}">${t.grupoAsaas||'auto'}</td>
+      <td style="display:flex;gap:6px;align-items:center">
+        <span style="cursor:pointer;color:#888;font-size:.8rem" onclick="editarTurma(${i})" title="Editar">✏️</span>
+        <span style="cursor:pointer;color:#c00;font-size:.8rem" onclick="removerTurma(${i})" title="Remover">✕</span>
+      </td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function addTurma(){
+  const nome=document.getElementById('nt-nome').value.trim();
+  const fac=document.getElementById('nt-fac').value;
+  if(!nome||!fac){alert('Preencha nome e facilitadora.');return;}
+  const turmas=getTurmas();
+  turmas.push({
+    nome,facilitadora:fac,
+    dias:document.getElementById('nt-dias').value.trim(),
+    horario:document.getElementById('nt-hora').value.trim(),
+    duracao:parseFloat(document.getElementById('nt-dur').value)||2,
+    valorH:parseFloat(document.getElementById('nt-valh').value)||40,
+    grupoAsaas:(document.getElementById('nt-grupo-asaas')||{}).value||'',
+  });
+  // If editing existing turma, replace instead of push
+  if (_editandoTurmaIdx !== null) {
+    turmas[_editandoTurmaIdx] = turmas[turmas.length-1];
+    turmas.pop();
+    _editandoTurmaIdx = null;
+    const btn = document.querySelector('[onclick="addTurma()"]');
+    if (btn) btn.textContent = '＋ Adicionar turma';
+  }
+  setTurmas(turmas);
+  ['nt-nome','nt-dias','nt-hora'].forEach(id=>document.getElementById(id).value='');
+  const selG = document.getElementById('nt-grupo-asaas');
+  if (selG) selG.value = '';
+  renderTurmasList();
+}
+
+function removerTurma(i){
+  const turmas=getTurmas();
+  turmas.splice(i,1);
+  setTurmas(turmas);
+  renderTurmasList();
+}
+
+let _editandoTurmaIdx = null;
+
+function editarTurma(i) {
+  const turmas = getTurmas();
+  const t = turmas[i];
+  if (!t) return;
+  _editandoTurmaIdx = i;
+
+  // Fill form with existing values
+  document.getElementById('nt-nome').value = t.nome || '';
+  document.getElementById('nt-fac').value = t.facilitadora || '';
+  document.getElementById('nt-dias').value = t.dias || '';
+  document.getElementById('nt-hora').value = t.horario || '';
+  document.getElementById('nt-dur').value = t.duracao || 2;
+  document.getElementById('nt-valh').value = t.valorH || 40;
+
+  // Set grupo ASAAS
+  const sel = document.getElementById('nt-grupo-asaas');
+  if (sel) {
+    // Repopulate if empty
+    if (sel.options.length <= 1 && D.grupos && D.grupos.length) {
+      sel.innerHTML = '<option value="">Detectar automaticamente pelo nome</option>' +
+        D.grupos.map(g => `<option value="${g.nome}">${g.nome} (${(g.alunas||[]).length} alunas)</option>`).join('');
+    }
+    sel.value = t.grupoAsaas || '';
+  }
+
+  // Change button text to "Salvar edição"
+  const btn = document.querySelector('[onclick="addTurma()"]');
+  if (btn) btn.textContent = '💾 Salvar edição';
+}
+
+// Patch addTurma to handle edits
+const _addTurmaOriginal = addTurma;
+
+// Inicializa agenda quando abre a aba
+// Agenda auto-render when tab opens — patched onto original sw
+// Patch sw to trigger renderAgenda when agenda tab opens
+// sw handles all tabs in the original definition below
+
+
+
+// Calcula data de repasse considerando prazo de 31 dias para cartão
+// Retorna texto como "Pix: já disponível · Cartão: 28/05"
+function calcDataRepasse(mes) {
+  // Cobranças do mês via ASAAS
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const [mesNome, ano] = mes.split('/');
+  const mesIdx = meses.indexOf(mesNome);
+  if (mesIdx === -1) return '—';
+  const anoFull = 2000 + parseInt(ano);
+
+  // Pix/dinheiro: disponível imediatamente
+  // Cartão: +31 dias da data de pagamento
+  // Pega a data de referência: último dia do mês
+  const ultimoDia = new Date(anoFull, mesIdx + 1, 0);
+  const dataCartao = new Date(ultimoDia);
+  dataCartao.setDate(dataCartao.getDate() + 31);
+  const fmt = d => String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0');
+  
+  const hoje = new Date();
+  const pixDisp = ultimoDia <= hoje ? 'Pix: disponível' : 'Pix: ' + fmt(ultimoDia);
+  const cartaoDisp = 'Cartão: ' + fmt(dataCartao);
+  return pixDisp + ' · ' + cartaoDisp;
+}
+
+// ── HOME: REPASSES DO MÊS VIGENTE + CALENDÁRIO SEMANAL ─
+
+// Determina mês vigente no formato 'abr/26'
+function getMesVigente(){
+  const now=new Date();
+  const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  return meses[now.getMonth()]+'/'+String(now.getFullYear()).slice(2);
+}
+
+// Semana atual — estado
+let homeSemOffset=0; // 0=semana atual, -1=anterior, etc.
+
+function semAnterior(){homeSemOffset--;renderHomeSemana();}
+function semProxima(){homeSemOffset++;renderHomeSemana();}
+
+function getSegundaDaSemana(offset){
+  const hoje=new Date();
+  const diaSemana=hoje.getDay(); // 0=dom
+  const diff=hoje.getDate()-diaSemana+1+(offset*7); // segunda
+  const seg=new Date(hoje.setDate(diff));
+  return seg;
+}
+
+function renderHome(){
+  renderHomeRepasses();
+  renderHomeSemana();
+}
+
+function renderHomeRepasses(){
+  const mes=getMesVigente();
+  document.getElementById('home-mes-titulo').textContent='Repasses de '+mes.replace('/',' / ').toUpperCase();
+
+  // Reutiliza a lógica de repasses
+  const FACS_H=['Lari','Nika','Silvânia','Tamires'];
+  const FC_H={Lari:'var(--lari)',Nika:'var(--nika)','Silvânia':'var(--silvania)',Tamires:'var(--tamires)'};
+  const FC_BG_H={Lari:'#F0F5F0',Nika:'#FBF3F0','Silvânia':'#FBF8EE',Tamires:'#F5F2FB'};
+
+  const totals={};
+  FACS_H.forEach(f=>{
+    totals[f]={
+      aulas: calcAulasFac(mes,f),
+      horas: calcHorasFac(mes,f),
+      galeria: calcGaleriaFac(mes,f),
+    };
+    totals[f].total=totals[f].aulas+totals[f].horas+totals[f].galeria;
+    // Add galeria sales from local storage
+    const galVendas=getGalVendas();
+    const repGal=galVendas
+      .filter(v=>v.mes===mes&&v.artista===f)
+      .reduce((s,v)=>s+(v.repasse||0),0);
+    totals[f].galeria+=repGal;
+    totals[f].total+=repGal;
+  });
+
+  const grand=FACS_H.reduce((s,f)=>s+totals[f].total,0);
+  const totalAulas=FACS_H.reduce((s,f)=>s+totals[f].aulas,0);
+  const totalHoras=totals['Lari'].horas;
+  const totalGal=FACS_H.reduce((s,f)=>s+totals[f].galeria,0);
+
+  document.getElementById('home-rep-cards').innerHTML=`
+    <div class="card dk"><div class="cl">Total a repassar</div><div class="cv">${BRL(grand)}</div><div class="cs">mês vigente</div></div>
+    <div class="card"><div class="cl">% de aulas</div><div class="cv" style="color:var(--terracotta)">${BRL(totalAulas)}</div><div class="cs">das facilitadoras</div></div>
+    <div class="card"><div class="cl">Horas aula (Lari)</div><div class="cv" style="color:var(--lari)">${BRL(totalHoras)}</div><div class="cs">horas lecionadas</div></div>
+    <div class="card"><div class="cl">Galeria / loja</div><div class="cv" style="color:var(--gold)">${BRL(totalGal)}</div><div class="cs">repasse artistas</div></div>
+  `;
+
+  document.getElementById('home-fac-blocks').innerHTML=FACS_H.map(f=>{
+    const d=totals[f];
+    const nAlunos=D.lancamentos.filter(l=>l.mes===mes&&l.facilitadora===f&&l.repasse>0).length;
+    return `
+    <div style="background:${FC_BG_H[f]};border:1px solid var(--border);border-top:3px solid ${FC_H[f]};border-radius:4px;overflow:hidden">
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)">
+        <span style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:${FC_H[f]}">${f}</span>
+        <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:${FC_H[f]}">${BRL(d.total)}</span>
+      </div>
+      <div style="padding:10px 16px">
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:.72rem;color:#666">% sobre aulas <span style="color:#bbb;font-size:.6rem">${nAlunos} alunos</span></span>
+          <span style="font-family:'DM Mono',monospace;font-size:.78rem;font-weight:600">${BRL(d.aulas)}</span>
+        </div>
+        ${f==='Lari'?`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:.72rem;color:#666">Horas aula</span>
+          <span style="font-family:'DM Mono',monospace;font-size:.78rem;font-weight:600;color:var(--lari)">${BRL(d.horas)}</span>
+        </div>`:''}
+        <div style="display:flex;justify-content:space-between;padding:5px 0">
+          <span style="font-size:.72rem;color:#666">Galeria / loja</span>
+          <span style="font-family:'DM Mono',monospace;font-size:.78rem;font-weight:600;color:${d.galeria>0?'var(--gold)':'#ccc'}">${BRL(d.galeria)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:.72rem;color:#666">Disponível para repasse</span>
+          <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--gold)">${calcDataRepasse(mes)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1.5px solid ${FC_H[f]}">
+          <span style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:${FC_H[f]}">Total a pagar</span>
+          <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:${FC_H[f]}">${BRL(d.total)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHomeSemana(){
+  const seg=getSegundaDaSemana(homeSemOffset);
+  const diasSemana=[];
+  for(let i=0;i<7;i++){
+    const d=new Date(seg);
+    d.setDate(seg.getDate()+i);
+    diasSemana.push(new Date(d));
+  }
+
+  const ini=diasSemana[0], fim=diasSemana[6];
+  const fmt=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+  document.getElementById('home-cal-titulo').textContent=`Semana de ${fmt(ini)} a ${fmt(fim)}`;
+  document.getElementById('home-aulas-titulo').textContent=`Aulas de ${fmt(ini)} a ${fmt(fim)}`;
+
+  const ag=(typeof getAg==='function'?getAg():{});
+  // Helper: get first aula of day for display
+  const getFirstAula=key=>{const v=ag[key];return v?(Array.isArray(v)?v[0]:v):null;};
+  const countAulas=key=>{const v=ag[key];return v?(Array.isArray(v)?v.length:1):0;};
+  const hoje=new Date();
+  const nomeDia=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+  document.getElementById('home-semana').innerHTML=diasSemana.map(d=>{
+    const key=d.toISOString().slice(0,10);
+    const aula=getFirstAula(key);
+    const nAulas=countAulas(key);
+    const isHoje=d.toDateString()===hoje.toDateString();
+    const bg=aula?'var(--sage)':isHoje?'var(--terracotta)':'var(--border)';
+    const cor=aula||isHoje?'white':'#888';
+    const opacity=aula||isHoje?'1':'0.4';
+    return `<div onclick="openDiaForm('${key}')" style="background:${bg};color:${cor};opacity:${opacity};border-radius:4px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .15s;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+      <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8">${nomeDia[d.getDay()]}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700">${d.getDate()}</div>
+      ${aula?`<div style="font-size:.55rem;opacity:.9">${aula.turma||'Aula'}</div><div style="font-size:.55rem;opacity:.8">${aula.horas}h${nAulas>1?' +'+(nAulas-1)+' turmas':''}</div>`:'<div style="font-size:.6rem;opacity:.5">+</div>'}
+    </div>`;
+  }).join('');
+
+  // Lista aulas da semana
+  const chaves=diasSemana.map(d=>d.toISOString().slice(0,10));
+  const aulasLista=chaves.filter(k=>ag[k]).flatMap(k=>{
+    const arr=ag[k];const dayArr2=Array.isArray(arr)?arr:[arr];const [,,dd]=k.split('-');
+    return dayArr2.map((a,ai)=>{const total=(a.horas||0)*(a.valorH||0);return `<tr>
+      <td class="mono fw">${dd}/${k.slice(5,7)}</td>
+      <td><span class="badge" style="background:${typeof turmaColor==='function'?turmaColor(a.turma):'#888'}22;color:${typeof turmaColor==='function'?turmaColor(a.turma):'#888'}">${a.turma||'—'}</span></td>
+      <td style="font-size:.75rem">${a.facilitadora||'—'}</td>
+      <td class="tr mono">${a.horas||0}h</td>
+      <td class="tr mono">${BRL(a.valorH||0)}</td>
+      <td class="tr mono fw" style="color:var(--terracotta)">${BRL(total)}</td>
+      <td style="font-size:.7rem">${(a.presenca||[]).slice(0,3).join(', ')}${(a.presenca||[]).length>3?' +'+(a.presenca.length-3):''}</td>
+      <td><span style="cursor:pointer;color:#aaa;font-size:.8rem" onclick="openDiaForm('${k}',${ai})">✏️</span></td>
+    </tr>`;}).join('');
+  }).join('');
+  document.getElementById('home-aulas-lista').innerHTML=aulasLista||'<tr><td colspan="8" class="empty">Nenhuma aula registrada nesta semana — clique em um dia para adicionar</td></tr>';
+}
+
+// ── GALERIA ────────────────────────────────────────────
+function getGalVendas(){try{return JSON.parse(localStorage.getItem('afp_galeria')||'[]')}catch{return[]}}
+function setGalVendas(a){try{localStorage.setItem('afp_galeria',JSON.stringify(a))}catch{}}
+
+// % padrão por artista na galeria
+const PCT_GAL={Lari:60,Nika:60,'Silvânia':60,Tamires:70,'Artista externa':60,'Art for People':0};
+
+let galMesFilt='all';
+let editandoGalIdx=null;
+
+function setGalMes(el,m){
+  galMesFilt=m;
+  document.querySelectorAll('#tab-galeria .fp').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderGaleria();
+}
+
+function renderGaleria(){
+  // Merge: vendas da planilha (D.galeriaVendas) + registradas manualmente (localStorage)
+  const local=getGalVendas();
+  const planilha=D.galeriaVendas.map(function(v){
+    return Object.assign({}, v, {fonte:'planilha'});
+  });
+  // Evita duplicatas — se já existe na local com mesmo produto+data, usa local
+  const localKeys=new Set(local.map(function(v){return v.data+'|'+v.produto;}));
+  const planilhaNova=planilha.filter(function(v){return !localKeys.has(v.data+'|'+v.produto);});
+  const vendas=[].concat(planilhaNova, local).sort(function(a,b){
+    return (b.dataISO||b.data||'').localeCompare(a.dataISO||a.data||'');
+  });
+  const filtradas=galMesFilt==='all'?vendas:vendas.filter(v=>v.mes===galMesFilt);
+
+  // Cards
+  const totalVendido=filtradas.reduce((s,v)=>s+v.valor,0);
+  const totalRepasse=filtradas.reduce((s,v)=>s+v.repasse,0);
+  const totalAfp=totalVendido-totalRepasse;
+  document.getElementById('gal-cards').innerHTML=`
+    <div class="card dk"><div class="cl">Total vendido</div><div class="cv">${BRL(totalVendido)}</div><div class="cs">${filtradas.length} vendas</div></div>
+    <div class="card"><div class="cl">Repasse artistas</div><div class="cv" style="color:var(--terracotta)">${BRL(totalRepasse)}</div><div class="cs">a pagar</div></div>
+    <div class="card"><div class="cl">Art for People</div><div class="cv" style="color:var(--sage)">${BRL(totalAfp)}</div><div class="cs">após repasses</div></div>
+    <div class="card"><div class="cl">Ticket médio</div><div class="cv" style="color:var(--gold)">${filtradas.length?BRL(totalVendido/filtradas.length):'—'}</div><div class="cs">por venda</div></div>
+  `;
+
+  // Tabela
+  const FC={Lari:'var(--lari)',Nika:'var(--nika)','Silvânia':'var(--silvania)',Tamires:'var(--tamires)','Artista externa':'#7B6FA0','Art for People':'var(--terracotta)'};
+  document.getElementById('gal-table').innerHTML=filtradas.slice().reverse().map((v,ri)=>{
+    const idx=vendas.length-1-ri; // índice real para editar
+    const realIdx=vendas.findIndex((x,i)=>i===(vendas.length-1-ri));
+    return `<tr>
+      <td class="mono" style="font-size:.72rem">${v.data||'—'}</td>
+      <td style="font-size:.76rem"><strong>${v.produto}</strong>${v.cat?`<div style="font-size:.62rem;color:#888">${v.cat}</div>`:''}</td>
+      <td style="color:${FC[v.artista]||'#888'};font-weight:600;font-size:.73rem">${v.artista}</td>
+      <td style="font-size:.72rem">${v.cliente||'<span style="color:#bbb">—</span>'}</td>
+      <td style="font-size:.68rem;color:#888">${v.forma||'—'}</td>
+      <td class="tr mono fw">${BRL(v.valor)}</td>
+      <td class="tr mono" style="color:#aaa">${v.pct||0}%</td>
+      <td class="tr mono fw" style="color:${FC[v.artista]||'#888'}">${BRL(v.repasse||0)}</td>
+      <td><span class="badge bg">Registrado</span></td>
+      <td><span style="cursor:pointer;color:#aaa;font-size:.8rem" onclick="openGaleriaForm(${vendas.indexOf(v)})">✏️</span></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="10" class="empty">Nenhuma venda registrada — clique em + Registrar Venda</td></tr>';
+}
+
+function openGaleriaForm(idx){
+  const vendas=getGalVendas();
+  editandoGalIdx=(idx!==undefined&&idx!==null)?idx:null;
+  const v=editandoGalIdx!==null?vendas[editandoGalIdx]:null;
+
+  document.getElementById('m-gal-titulo').textContent=v?'Editar Venda':'Registrar Venda — Galeria';
+  document.getElementById('gv-produto').value=v?v.produto:'';
+  document.getElementById('gv-cat').value=v?v.cat:'';
+  document.getElementById('gv-artista').value=v?v.artista:'';
+  document.getElementById('gv-valor').value=v?v.valor:'';
+  document.getElementById('gv-pct').value=v?v.pct:'';
+  document.getElementById('gv-forma').value=v?v.forma:'';
+  document.getElementById('gv-data').value=v?v.dataISO:(new Date().toISOString().slice(0,10));
+  document.getElementById('gv-cli-nome').value=v?v.cliente:'';
+  document.getElementById('gv-cli-wpp').value=v?v.whatsapp:'';
+  document.getElementById('gv-obs').value=v?v.obs:'';
+  document.getElementById('gv-del').style.display=v?'inline-block':'none';
+  _galeriaEstoqueIdx=null;
+  const infoEl=document.getElementById('gv-estoque-info');if(infoEl)infoEl.style.display='none';
+  document.getElementById('gv-msg').style.display='none';
+  document.getElementById('gv-btn').textContent='💾 Salvar venda';
+  document.getElementById('gv-btn').disabled=false;
+  calcGalRepasse();
+  document.getElementById('m-gal').classList.add('open');
+}
+
+function closeGaleriaForm(){document.getElementById('m-gal').classList.remove('open');}
+
+function autoFillGalPct(){
+  const artista=document.getElementById('gv-artista').value;
+  const pctEl=document.getElementById('gv-pct');
+  if(artista&&(pctEl.value===''||pctEl.dataset.auto==='1')){
+    pctEl.value=PCT_GAL[artista]??60;
+    pctEl.dataset.auto='1';
+  }
+  calcGalRepasse();
+}
+
+// Custos de material por técnica (aulas avulsas/experimentais)
+const CUSTOS_MATERIAL = {
+  'aquarela':       15.00,
+  'guache':         15.00,
+  'lápis de cor':    5.00,
+  'lapís de cor':    5.00,
+  'lapis de cor':    5.00,
+  'pintura em tela': 31.00,
+  'pintura':        31.00,
+};
+
+// Taxas PagBank (da proposta comercial)
+const TAXAS_PAGBANK = {
+  'Pix': 0, 'Dinheiro': 0,
+  'Débito': 0.0059,
+  'Crédito à Vista': 0.0117,
+  'Crédito 2x': 0.0189, 'Crédito 3x': 0.0189,
+  'Crédito 4x': 0.0189, 'Crédito 5x': 0.0189, 'Crédito 6x': 0.0189,
+  'Crédito 7x': 0.0212, 'Crédito 8x': 0.0212, 'Crédito 9x': 0.0212,
+  'Crédito 10x': 0.0212, 'Crédito 11x': 0.0212, 'Crédito 12x': 0.0212,
+};
+
+function calcGalRepasse(){
+  const tipoBaixa = (document.getElementById('gv-tipo-baixa')||{}).value || 'venda_galeria';
+  const fwrap = document.getElementById('gv-forma-wrap');
+  const repEl = document.getElementById('gv-rep-preview');
+  const taxaBox = document.querySelector('#gv-taxa-label') && document.querySelector('#gv-taxa-label').closest('div.fg');
+
+  // Venda direta sem maquininha — esconde tudo exceto produto/valor
+  if (tipoBaixa === 'venda_direta_sem_maquininha') {
+    if(fwrap) fwrap.style.display='none';
+    if(repEl) repEl.textContent = 'R$ 0,00';
+    if(document.getElementById('gv-taxa-label')) document.getElementById('gv-taxa-label').textContent='—';
+    if(document.getElementById('gv-taxa-valor')) document.getElementById('gv-taxa-valor').textContent='—';
+    if(document.getElementById('gv-liquido')) document.getElementById('gv-liquido').textContent='Direto à artista';
+    return;
+  }
+  if(fwrap) fwrap.style.display='';
+
+  const v    = parseFloat(document.getElementById('gv-valor').value)||0;
+  const p    = parseFloat(document.getElementById('gv-pct').value)||0;
+  const forma = document.getElementById('gv-forma').value;
+  const taxa  = TAXAS_PAGBANK[forma] || 0;
+  const repasse = tipoBaixa === 'venda_direta_sem_maquininha' ? 0 : Math.round(v*p/100*100)/100;
+  const valorTaxa = Math.round(v*taxa*100)/100;
+  const liquido = Math.round((v - valorTaxa - repasse)*100)/100;
+
+  document.getElementById('gv-rep-preview').textContent = BRL(repasse);
+  document.getElementById('gv-taxa-label').textContent  = forma ? (taxa*100).toFixed(2)+'%' : '—';
+  document.getElementById('gv-taxa-valor').textContent  = forma ? '- '+BRL(valorTaxa) : '—';
+  document.getElementById('gv-liquido').textContent     = v>0 ? BRL(Math.max(0,liquido)) : 'R$ 0,00';
+}
+
+// Busca produto no estoque para autocompletar
+function buscarProdutoEstoque(q) {
+  const sugs = document.getElementById('gv-estoque-sugs');
+  if (!q || q.length < 2) { sugs.style.display='none'; return; }
+  const estoque = getEstoque();
+  const matches = estoque.filter(p => p.nome.toLowerCase().includes(q.toLowerCase()) && p.qtd > 0);
+  if (!matches.length) { sugs.style.display='none'; return; }
+  sugs.style.display='block';
+  sugs.innerHTML = matches.slice(0,6).map((p,i) =>
+    `<div onclick="selecionarProdutoEstoque(${estoque.indexOf(p)})"
+      style="padding:8px 12px;cursor:pointer;font-size:.73rem;border-bottom:1px solid var(--border)"
+      onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='white'">
+      <span style="font-weight:600">${p.nome}</span>
+      <span style="float:right;font-family:'DM Mono',monospace;color:var(--sage)">${p.qtd} un · ${BRL(p.preco||0)}</span>
+    </div>`
+  ).join('');
+}
+
+let _galeriaEstoqueIdx = null;
+
+function selecionarProdutoEstoque(idx) {
+  const estoque = getEstoque();
+  const p = estoque[idx];
+  if (!p) return;
+  _galeriaEstoqueIdx = idx;
+  document.getElementById('gv-produto').value = p.nome;
+  document.getElementById('gv-estoque-sugs').style.display = 'none';
+  // Preenche valor com preço de venda do estoque
+  if (p.preco) {
+    document.getElementById('gv-valor').value = p.preco;
+    calcGalRepasse();
+  }
+  // Mostra info de estoque
+  const info = document.getElementById('gv-estoque-info');
+  info.style.display = 'block';
+  info.textContent = `✓ Estoque: ${p.qtd} unidades · Custo: ${BRL(p.custo||0)} · Preço cadastrado: ${BRL(p.preco||0)}`;
+}
+
+// Fecha sugestões ao clicar fora
+document.addEventListener('click', e => {
+  if (!e.target.closest('#gv-produto') && !e.target.closest('#gv-estoque-sugs')) {
+    const s = document.getElementById('gv-estoque-sugs');
+    if (s) s.style.display='none';
+  }
+});
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='gv-pct'){e.target.dataset.auto='0';calcGalRepasse();}
+});
+
+function salvarVendaGal(){
+  const produto=document.getElementById('gv-produto').value.trim();
+  const valor=parseFloat(document.getElementById('gv-valor').value);
+  const artista=document.getElementById('gv-artista').value;
+  if(!produto){showGalMsg('error','Informe o produto ou obra.');return;}
+  if(!valor||valor<=0){showGalMsg('error','Informe um valor válido.');return;}
+  if(!artista){showGalMsg('error','Selecione a artista.');return;}
+
+  const pct=parseFloat(document.getElementById('gv-pct').value)||0;
+  const repasse=Math.round(valor*pct/100*100)/100;
+  const dataISO=document.getElementById('gv-data').value;
+  const dateParts=dataISO.split('-');
+  const dataFmt=dateParts.length===3?`${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`:dataISO;
+
+  // Determine mes label
+  const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const mesLabel=dateParts.length===3?meses[parseInt(dateParts[1])-1]+'/'+dateParts[0].slice(2):'';
+
+  const forma = document.getElementById('gv-forma').value;
+  const taxa = TAXAS_PAGBANK[forma] || 0;
+  const valorTaxa = Math.round(valor*taxa*100)/100;
+  const liquido = Math.round((valor - valorTaxa - repasse)*100)/100;
+
+  const venda={
+    produto, cat:document.getElementById('gv-cat').value,
+    artista, valor, pct, repasse,
+    tipoBaixa, forma, taxa, valorTaxa, liquido,
+    data:dataFmt, dataISO, mes:mesLabel,
+    cliente:document.getElementById('gv-cli-nome').value.trim(),
+    whatsapp:document.getElementById('gv-cli-wpp').value.trim(),
+    obs:document.getElementById('gv-obs').value.trim(),
+    estoqueIdx: _galeriaEstoqueIdx,
+    salvoEm:new Date().toISOString(),
+  };
+
+  // Baixa no estoque se produto vinculado
+  if (_galeriaEstoqueIdx !== null) {
+    const estoque = getEstoque();
+    if (estoque[_galeriaEstoqueIdx] && estoque[_galeriaEstoqueIdx].qtd > 0) {
+      estoque[_galeriaEstoqueIdx].qtd -= 1;
+      setEstoque(estoque);
+    }
+    _galeriaEstoqueIdx = null;
+  }
+
+  const vendas=getGalVendas();
+  if(editandoGalIdx!==null) vendas[editandoGalIdx]=venda;
+  else vendas.push(venda);
+  setGalVendas(vendas);
+
+  showGalMsg('ok','✓ Venda salva!');
+  setTimeout(()=>{closeGaleriaForm();renderGaleria();renderHomeRepasses();},900);
+}
+
+function deletarVendaGal(){
+  if(editandoGalIdx===null)return;
+  if(!confirm('Excluir esta venda?'))return;
+  const vendas=getGalVendas();
+  vendas.splice(editandoGalIdx,1);
+  setGalVendas(vendas);
+  closeGaleriaForm();renderGaleria();renderHomeRepasses();
+}
+
+function showGalMsg(type,msg){
+  const el=document.getElementById('gv-msg');
+  el.style.display='block';
+  el.style.background=type==='ok'?'#D4EDDA':'#FDDEDE';
+  el.style.color=type==='ok'?'#2D6A4F':'#900';
+  el.style.border=type==='ok'?'1px solid #C3E6CB':'1px solid #f5c6cb';
+  el.textContent=msg;
+}
+
+
+function showFormMsg(type, msg) {
+  const el = document.getElementById('fl-msg');
+  el.style.display = 'block';
+  el.style.background = type === 'ok' ? '#D4EDDA' : '#FDDEDE';
+  el.style.color = type === 'ok' ? '#2D6A4F' : '#900';
+  el.style.border = type === 'ok' ? '1px solid #C3E6CB' : '1px solid #f5c6cb';
+  el.textContent = msg;
+}
+
+
+
+
+
+
+// ── RELATÓRIO PDF POR FACILITADORA ─────────────────────
+function gerarPDFRepasse(fac) {
+  const mes = repMes === 'all' ? getMesVigente() : repMes;
+  const FC = {Lari:'#6B8C6E', Nika:'#C4603A', 'Silvânia':'#C9A84C', Tamires:'#7B6FA0'};
+  const cor = FC[fac] || '#333';
+
+  // Aulas detalhadas
+  const aulas = D.lancamentos.filter(l =>
+    (repMes === 'all' ? l.mes === getMesVigente() : l.mes === mes) &&
+    l.facilitadora === fac && l.repasse > 0
+  );
+
+  const totalAulas  = aulas.reduce((s, l) => s + l.repasse, 0);
+  const totalHoras  = calcHorasFac(mes, fac);
+  const totalGaleria = calcGaleriaFac(mes, fac);
+
+  // Galeria vendas
+  const galVendas = getGalVendas().filter(v => v.mes === mes && v.artista === fac);
+  const galLocal  = galVendas.reduce((s, v) => s + (v.repasse || 0), 0);
+  const totalGalFinal = totalGaleria + galLocal;
+
+  const grand = totalAulas + totalHoras + totalGalFinal;
+
+  const hoje = new Date().toLocaleDateString('pt-BR');
+  const mesLabel = mes.toUpperCase();
+
+  // Linha de cada aluno
+  const linhasAulas = aulas.map(l => `
+    <tr>
+      <td>${l.cliente}</td>
+      <td>${l.tecnica}</td>
+      <td>${l.plano || '—'}</td>
+      <td style="text-align:right">${BRL(l.valor)}</td>
+      <td style="text-align:right;color:#888">${(l.pct * 100).toFixed(0)}%</td>
+      <td style="text-align:right;font-weight:600;color:${cor}">${BRL(l.repasse)}</td>
+    </tr>`).join('');
+
+  // Linhas de galeria
+  const linhasGal = galVendas.map(v => `
+    <tr>
+      <td>${v.produto}</td>
+      <td>${v.cat || 'Galeria'}</td>
+      <td>${v.forma || '—'}</td>
+      <td style="text-align:right">${BRL(v.valor)}</td>
+      <td style="text-align:right;color:#888">${v.pct || 0}%</td>
+      <td style="text-align:right;font-weight:600;color:${cor}">${BRL(v.repasse || 0)}</td>
+    </tr>`).join('');
+
+  // Data disponibilidade repasse
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const [mesNome, anoStr] = mes.split('/');
+  const mesIdx = meses.indexOf(mesNome);
+  const anoFull = 2000 + parseInt(anoStr || '26');
+  const ultimoDia = new Date(anoFull, mesIdx + 1, 0);
+  const dataCartao = new Date(ultimoDia);
+  dataCartao.setDate(dataCartao.getDate() + 31);
+  const fmt = d => String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+
+  const html = `
+  <div class="print-page" style="font-family:'DM Sans',sans-serif;padding:32px;max-width:680px;margin:0 auto">
+    <div class="print-header" style="border-bottom:3px solid ${cor};padding-bottom:14px;margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#1A1208">Art for People</div>
+          <div style="font-family:'DM Mono',monospace;font-size:.65rem;color:#888;margin-top:2px;letter-spacing:.08em">RELATÓRIO DE REPASSE · ${mesLabel}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:${cor}">${fac}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:.6rem;color:#aaa">gerado em ${hoje}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumo -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px">
+      <div style="background:#F5F0E8;border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:4px">% sobre aulas</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700">${BRL(totalAulas)}</div>
+        <div style="font-size:.65rem;color:#aaa">${aulas.length} alunos</div>
+      </div>
+      ${fac === 'Lari' ? `<div style="background:#F0F5F0;border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:4px">Horas aula</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:${cor}">${BRL(totalHoras)}</div>
+      </div>` : `<div style="background:#F5F0E8;border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:4px">Galeria / loja</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#C9A84C">${BRL(totalGalFinal)}</div>
+      </div>`}
+      <div style="background:${cor}15;border:1.5px solid ${cor};border-radius:4px;padding:12px 14px">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:${cor};margin-bottom:4px">Total a receber</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:${cor}">${BRL(grand)}</div>
+      </div>
+    </div>
+
+    <!-- Detalhe aulas -->
+    ${aulas.length > 0 ? `
+    <div style="margin-bottom:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px;border-bottom:1px solid #D8CFC0;padding-bottom:6px">Detalhamento — Aulas</div>
+      <table class="print-table">
+        <thead><tr>
+          <th>Aluno</th><th>Técnica</th><th>Plano</th>
+          <th style="text-align:right">Valor</th><th style="text-align:right">%</th><th style="text-align:right">Repasse</th>
+        </tr></thead>
+        <tbody>${linhasAulas}</tbody>
+        <tfoot><tr class="print-total-row">
+          <td colspan="5" style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em">TOTAL AULAS</td>
+          <td style="text-align:right;color:${cor}">${BRL(totalAulas)}</td>
+        </tr></tfoot>
+      </table>
+    </div>` : ''}
+
+    <!-- Detalhe horas (Lari) -->
+    ${fac === 'Lari' && totalHoras > 0 ? `
+    <div style="margin-bottom:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px;border-bottom:1px solid #D8CFC0;padding-bottom:6px">Horas Aula Ensinadas</div>
+      <div style="background:#F0F5F0;border-radius:4px;padding:12px 14px;font-size:.78rem">
+        Valor referente às horas de aula ensinadas no mês de ${mesLabel}: <strong style="color:${cor}">${BRL(totalHoras)}</strong>
+      </div>
+    </div>` : ''}
+
+    <!-- Detalhe galeria -->
+    ${galVendas.length > 0 ? `
+    <div style="margin-bottom:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px;border-bottom:1px solid #D8CFC0;padding-bottom:6px">Vendas Galeria / Loja</div>
+      <table class="print-table">
+        <thead><tr>
+          <th>Produto</th><th>Categoria</th><th>Forma</th>
+          <th style="text-align:right">Valor</th><th style="text-align:right">%</th><th style="text-align:right">Repasse</th>
+        </tr></thead>
+        <tbody>${linhasGal}</tbody>
+        <tfoot><tr class="print-total-row">
+          <td colspan="5" style="font-family:'DM Mono',monospace;font-size:.6rem">TOTAL GALERIA</td>
+          <td style="text-align:right;color:${cor}">${BRL(galLocal)}</td>
+        </tr></tfoot>
+      </table>
+    </div>` : ''}
+
+    <!-- Total final -->
+    <div style="background:${cor};color:white;border-radius:4px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;opacity:.8">TOTAL A RECEBER — ${mesLabel}</div>
+        <div style="font-size:.72rem;opacity:.7;margin-top:2px">Pix: disponível fim do mês · Cartão: até ${fmt(dataCartao)}</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700">${BRL(grand)}</div>
+    </div>
+
+    <div class="print-stamp">
+      Art for People · Relatório gerado automaticamente em ${hoje} · Em caso de divergência, entre em contato.
+    </div>
+  </div>`;
+
+  // Inject and print
+  const area = document.getElementById('print-area');
+  area.innerHTML = html;
+  area.style.display = 'block';
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { area.style.display = 'none'; }, 500);
+  }, 200);
+}
+
+// Render PDF buttons after rfac-blocks renders
+function renderPDFBtns() {
+  const mes = repMes === 'all' ? getMesVigente() : repMes;
+  const FC = {Lari:'var(--lari)', Nika:'var(--nika)', 'Silvânia':'var(--silvania)', Tamires:'var(--tamires)'};
+  const el = document.getElementById('pdf-btns');
+  if (!el) return;
+  el.innerHTML = '<span style="font-family:\'DM Mono\',monospace;font-size:.6rem;color:#888;align-self:center;margin-right:4px">Gerar PDF:</span>' +
+    ['Lari','Nika','Silvânia','Tamires'].map(f =>
+      `<button onclick="gerarPDFRepasse('${f}')" class="bto" style="font-size:.62rem;padding:5px 12px;color:${FC[f]};border-color:${FC[f]}">📄 ${f}</button>`
+    ).join('');
+}
+
+
+document.addEventListener("DOMContentLoaded", function(){ loadAll(); renderEstoque(); renderAgenda(); });
+
+</script>
+
+<!-- ── MODAL: NOVO LANÇAMENTO ─────────────────────────── -->
+<div class="mbg" id="mform">
+  <div class="modal" style="width:560px">
+    <h2 style="margin-bottom:4px">Novo Lançamento</h2>
+    <p class="mp">Preencha os dados e clique em Salvar — vai direto para a planilha do mês atual.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg" style="grid-column:1/-1">
+        <label>Cliente / Aluno *</label>
+        <input type="text" id="fl-cliente" placeholder="Nome completo">
+      </div>
+      <div class="fg">
+        <label>Técnica *</label>
+        <select id="fl-tecnica" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option>Aquarela</option>
+          <option>Guache</option>
+          <option>Pintura em Tela</option>
+          <option>Colagem</option>
+          <option>Pastel</option>
+          <option>Carvão</option>
+          <option>Nanquim</option>
+          <option>Joias</option>
+          <option>Oficina</option>
+          <option>Material</option>
+          <option>Galeria</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Facilitadora *</label>
+        <select id="fl-facilitadora" onchange="autoFillPct()" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option>Lari</option>
+          <option>Nika</option>
+          <option>Silvânia</option>
+          <option>Tamires</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Plano</label>
+        <select id="fl-plano" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option>Mensalidade</option>
+          <option>Avulsa</option>
+          <option>Pacote</option>
+          <option>Oficina</option>
+          <option>Material</option>
+          <option>Obra</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Forma de Pagamento</label>
+        <select id="fl-forma" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option>Pix</option>
+          <option>Cartão Crédito</option>
+          <option>Cartão Débito</option>
+          <option>Dinheiro</option>
+          <option>Boleto</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Valor (R$) *</label>
+        <input type="number" id="fl-valor" placeholder="0,00" min="0" step="0.01" oninput="autoFillPct()">
+      </div>
+      <div class="fg">
+        <label>% Repasse <span style="color:#bbb;font-size:.55rem">(editável)</span></label>
+        <input type="number" id="fl-pct" placeholder="0" min="0" max="100" step="1" style="font-weight:600">
+      </div>
+      <div class="fg" style="grid-column:1/-1;background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888">Repasse calculado</span>
+        <span id="fl-rep-preview" style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--terracotta)">R$ 0,00</span>
+      </div>
+      <div class="fg">
+        <label>Status</label>
+        <select id="fl-status" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="Recebido">Recebido</option>
+          <option value="Pendente">Pendente</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Mês de referência</label>
+        <select id="fl-mes" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="set/25">Set/25</option>
+          <option value="out/25">Out/25</option>
+          <option value="nov/25">Nov/25</option>
+          <option value="dez/25">Dez/25</option>
+          <option value="jan/26">Jan/26</option>
+          <option value="fev/26">Fev/26</option>
+          <option value="mar/26">Mar/26</option>
+          <option value="abr/26" selected>Abr/26</option>
+          <option value="mai/26">Mai/26</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="fl-msg" style="display:none;margin-top:10px;padding:10px 14px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem"></div>
+
+    <div class="mf">
+      <button class="bto" onclick="closeForm()">Cancelar</button>
+      <button class="btp" id="fl-btn" onclick="salvarLancamento()">💾 Salvar na planilha</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── MODAL: REGISTRAR AULA ─────────────────────────── -->
+<div class="mbg" id="m-dia">
+  <div class="modal" style="width:580px;max-height:90vh;overflow-y:auto">
+    <h2 style="margin-bottom:4px" id="m-dia-titulo">Registrar Aula</h2>
+    <p class="mp">Preencha os dados da aula e marque a presença das alunas.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg">
+        <label>Data *</label>
+        <input type="date" id="ad-data" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+      </div>
+      <div class="fg">
+        <label>Turma *</label>
+        <select id="ad-turma" onchange="onTurmaChange()" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option value="__avulsa__">✦ Avulsa / Oficina / Pontual</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Facilitadora</label>
+        <input type="text" id="ad-fac" readonly style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:#f9f9f9;color:#888">
+      </div>
+      <div class="fg">
+        <label>Duração (horas) *</label>
+        <input type="number" id="ad-horas" min="0.5" max="8" step="0.5" value="2" oninput="calcTotalHoras()">
+      </div>
+      <div class="fg">
+        <label>Valor hora (R$) *</label>
+        <input type="number" id="ad-valorh" min="1" max="500" step="1" value="40" oninput="calcTotalHoras()">
+      </div>
+      <div class="fg" style="background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;color:#888;text-transform:uppercase;margin-bottom:4px">Total horas aula</div>
+        <div id="ad-total-preview" style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--terracotta)">R$ 0,00</div>
+      </div>
+    </div>
+
+    <!-- Painel Avulsa/Oficina -->
+    <div id="ad-avulsa-panel" style="display:none;margin-top:10px;background:#FFF8EE;border:1px solid var(--gold);border-radius:4px;padding:14px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#7a5c00;margin-bottom:10px">Aula avulsa / oficina / pontual</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="fg">
+          <label>Nome do evento</label>
+          <input type="text" id="ad-av-nome" placeholder="Ex: Oficina de Colagem, Sábado experimental…"
+            style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+        </div>
+        <div class="fg">
+          <label>Facilitadora *</label>
+          <select id="ad-av-fac" onchange="onAvFacChange()" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+            <option value="">Selecione…</option>
+            <option>Lari</option><option>Nika</option><option>Silvânia</option><option>Tamires</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Valor cobrado por pessoa (R$)</label>
+          <input type="number" id="ad-av-valor" min="0" step="0.01" placeholder="0,00"
+            oninput="calcAvulsa()"
+            style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+        </div>
+        <div>
+          <label style="font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:#888;font-family:'DM Mono',monospace">
+            Custo material p/ pessoa (R$) <span style="font-weight:400;color:#bbb;font-size:.6rem"> — preenchido auto</span>
+          </label>
+          <input type="number" id="ad-av-custo-mat" min="0" step="0.01" value="15"
+            oninput="calcAvulsa()"
+            style="width:100%;padding:8px 11px;border:1px solid var(--gold);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;outline:none;background:#FFF8EE">
+        </div>
+        <div class="fg">
+          <label>% repasse facilitadora</label>
+          <input type="number" id="ad-av-pct" min="0" max="100" step="1" placeholder="10"
+            oninput="calcAvulsa()"
+            style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+        </div>
+      </div>
+      <div style="margin-top:8px;padding:10px 14px;background:white;border:1px solid var(--border);border-radius:3px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'DM Mono',monospace;font-size:.6rem;color:#888">Repasse estimado (por presença marcada)</span>
+        <span id="ad-av-preview" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold)">R$ 0,00</span>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:.58rem;color:#aaa;margin-top:6px">
+        Adicione os participantes no campo de avulsas abaixo — o repasse será calculado por quem veio ✓
+      </div>
+    </div>
+
+    <!-- Presença -->
+    <div style="margin-top:14px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px">
+        Presença das alunas
+        <span id="ad-pres-count" style="color:var(--terracotta);margin-left:8px"></span>
+      </div>
+      <div id="ad-presenca" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:200px;overflow-y:auto;padding:2px"></div>
+      <!-- Adicionar avulsa -->
+      <div style="display:flex;gap:6px;margin-top:8px;align-items:center">
+        <input type="text" id="ad-avulsa-nome" placeholder="Nome da aluna avulsa / experimental…"
+          style="flex:1;padding:6px 10px;border:1.5px dashed var(--gold);border-radius:3px;font-family:'DM Mono',monospace;font-size:.72rem;background:white;outline:none"
+          onkeydown="if(event.key==='Enter'){adicionarAvulsa();event.preventDefault();}">
+        <button onclick="adicionarAvulsa()" class="bto" style="font-size:.62rem;padding:5px 10px;color:var(--gold);border-color:var(--gold);white-space:nowrap">＋ Avulsa</button>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:.58rem;color:#bbb;margin-top:4px">
+        Alunas da turma pré-marcadas · desmarque quem faltou · adicione avulsas/experimentais acima
+      </div>
+    </div>
+
+    <div class="fg" style="margin-top:10px">
+      <label>Observações</label>
+      <textarea id="ad-obs" rows="2" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none;resize:vertical"></textarea>
+    </div>
+
+    <div id="ad-msg" style="display:none;margin-top:10px;padding:10px 14px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem"></div>
+    <div class="mf">
+      <button class="bto" onclick="closeDiaForm()">Cancelar</button>
+      <button id="ad-del" class="bto" style="color:#c00;border-color:#c00;display:none" onclick="deletarAula()">🗑 Excluir</button>
+      <button class="btp" id="ad-btn" onclick="salvarAula()">💾 Salvar aula</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: GERENCIAR TURMAS ────────────────────────── -->
+<div class="mbg" id="m-turmas">
+  <div class="modal" style="width:560px">
+    <h2 style="margin-bottom:4px">Turmas</h2>
+    <p class="mp">Cadastre suas turmas. Você pode adicionar manualmente ou o sistema sugere baseado nas cobranças do ASAAS.</p>
+
+    <div id="turmas-lista" style="margin-bottom:14px"></div>
+
+    <div style="background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:14px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:10px">Adicionar turma</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="fg"><label>Nome da turma *</label><input type="text" id="nt-nome" placeholder="Ex: Aquarela Manhã"></div>
+        <div class="fg"><label>Facilitadora *</label>
+          <select id="nt-fac" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+            <option value="">Selecione…</option>
+            <option>Lari</option><option>Nika</option><option>Silvânia</option><option>Tamires</option>
+          </select>
+        </div>
+        <div class="fg"><label>Dia(s) da semana</label><input type="text" id="nt-dias" placeholder="Ex: Terça e Quinta"></div>
+        <div class="fg"><label>Horário</label><input type="text" id="nt-hora" placeholder="Ex: 14h–16h"></div>
+        <div class="fg"><label>Duração padrão (h)</label><input type="number" id="nt-dur" value="2" min="0.5" step="0.5"></div>
+        <div class="fg"><label>Valor hora padrão (R$)</label><input type="number" id="nt-valh" value="40" min="1"></div>
+        <div class="fg" style="grid-column:1/-1">
+          <label>Grupo no ASAAS <span style="font-weight:400;color:#aaa;font-size:.6rem"> — vincula lista de alunas automática para presença</span></label>
+          <select id="nt-grupo-asaas" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+            <option value="">Detectar automaticamente pelo nome</option>
+          </select>
+        </div>
+      </div>
+      <div style="text-align:right;margin-top:8px">
+        <button class="btp" onclick="addTurma()" style="font-size:.65rem">＋ Adicionar turma</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:10px 14px;background:#FFF8EE;border:1px solid var(--gold);border-radius:3px;font-size:.7rem;color:#7a5c00">
+      <strong>Grupos do ASAAS:</strong> <span id="asaas-sugestao">Carregue os dados primeiro (↻)</span>
+      <button id="asaas-import-btn" onclick="importarGruposASAAS()" style="display:none;margin-left:10px;padding:3px 10px;background:var(--gold);color:white;border:none;border-radius:2px;font-family:'DM Mono',monospace;font-size:.6rem;cursor:pointer">⬇ Importar como turmas</button>
+    </div>
+
+    <div class="mf"><button class="btp" onclick="closeTurmas()">Fechar</button></div>
+  </div>
+</div>
+
+
+<!-- ── MODAL: VENDA GALERIA ──────────────────────────── -->
+<div class="mbg" id="m-gal">
+  <div class="modal" style="width:540px">
+    <h2 style="margin-bottom:4px" id="m-gal-titulo">Registrar Venda — Galeria</h2>
+    <p class="mp">Preencha os dados da venda. Cliente é opcional.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg" style="grid-column:1/-1">
+        <label>Produto / Obra *</label>
+        <input type="text" id="gv-produto" placeholder="Ex: Print Aquarela 30x40, Adesivo Floral, Tela Flores…"
+          oninput="buscarProdutoEstoque(this.value)" autocomplete="off">
+        <div id="gv-estoque-sugs" style="display:none;position:absolute;z-index:999;background:white;border:1px solid var(--border);border-radius:3px;max-height:160px;overflow-y:auto;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.1)"></div>
+        <div id="gv-estoque-info" style="display:none;margin-top:4px;padding:5px 10px;background:#F0F5F0;border-radius:3px;font-family:'DM Mono',monospace;font-size:.62rem;color:var(--sage)"></div>
+      </div>
+      <div class="fg">
+        <label>Categoria *</label>
+        <select id="gv-cat" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option>Print</option>
+          <option>Obra original</option>
+          <option>Adesivo</option>
+          <option>Produto</option>
+          <option>Comissão</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Artista vinculada *</label>
+        <select id="gv-artista" onchange="autoFillGalPct()" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option>Lari</option>
+          <option>Nika</option>
+          <option>Silvânia</option>
+          <option>Tamires</option>
+          <option>Artista externa</option>
+          <option>Art for People</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Valor (R$) *</label>
+        <input type="number" id="gv-valor" min="0" step="0.01" placeholder="0,00" oninput="calcGalRepasse()">
+      </div>
+      <div class="fg">
+        <label>% para artista <span style="color:#bbb;font-size:.55rem">(editável)</span></label>
+        <input type="number" id="gv-pct" min="0" max="100" step="1" oninput="calcGalRepasse()" placeholder="0">
+      </div>
+      <div class="fg" style="background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;color:#888;text-transform:uppercase;margin-bottom:3px">Repasse artista</div>
+        <div id="gv-rep-preview" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--terracotta)">R$ 0,00</div>
+      </div>
+      <div class="fg" style="background:#FFF8EE;border:1px solid var(--gold);border-radius:3px;padding:10px 14px;grid-column:1/-1">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;color:#7a5c00;text-transform:uppercase">Taxa PagBank</span>
+          <span id="gv-taxa-label" style="font-family:'DM Mono',monospace;font-size:.7rem;color:#7a5c00">—</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;color:#7a5c00;text-transform:uppercase">Valor taxa</span>
+          <span id="gv-taxa-valor" style="font-family:'DM Mono',monospace;font-size:.7rem;color:#c00">— R$ 0,00</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gold);padding-top:6px;margin-top:2px">
+          <span style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--terracotta);text-transform:uppercase;font-weight:700">Valor líquido AFP</span>
+          <span id="gv-liquido" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--terracotta)">R$ 0,00</span>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Tipo de venda</label>
+        <select id="gv-tipo-baixa" onchange="calcGalRepasse()" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="venda_galeria">Venda galeria (repasse artista)</option>
+          <option value="venda_direta_sem_maquininha">Venda direta sem maquininha (só baixa)</option>
+          <option value="venda_direta_com_maquininha">Venda direta com maquininha (só taxa)</option>
+        </select>
+      </div>
+      <div class="fg" id="gv-forma-wrap">
+        <label>Forma de pagamento</label>
+        <select id="gv-forma" onchange="calcGalRepasse()" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option value="Pix">Pix / QR Code (0%)</option>
+          <option value="Dinheiro">Dinheiro (0%)</option>
+          <option value="Débito">Débito (0,59%)</option>
+          <option value="Crédito à Vista">Crédito à Vista (1,17%)</option>
+          <option value="Crédito 2x">Crédito 2x (1,89%)</option>
+          <option value="Crédito 3x">Crédito 3x (1,89%)</option>
+          <option value="Crédito 4x">Crédito 4x (1,89%)</option>
+          <option value="Crédito 5x">Crédito 5x (1,89%)</option>
+          <option value="Crédito 6x">Crédito 6x (1,89%)</option>
+          <option value="Crédito 7x">Crédito 7x (2,12%)</option>
+          <option value="Crédito 8x">Crédito 8x (2,12%)</option>
+          <option value="Crédito 9x">Crédito 9x (2,12%)</option>
+          <option value="Crédito 10x">Crédito 10x (2,12%)</option>
+          <option value="Crédito 11x">Crédito 11x (2,12%)</option>
+          <option value="Crédito 12x">Crédito 12x (2,12%)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Data da venda</label>
+        <input type="date" id="gv-data" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+      </div>
+    </div>
+
+    <!-- Cliente opcional -->
+    <div style="margin-top:14px;padding:14px;background:var(--cream);border:1px solid var(--border);border-radius:3px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:10px">
+        Cliente <span style="color:#bbb;font-weight:400;text-transform:none;letter-spacing:0">— opcional, para colecionadores</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="fg"><label>Nome</label><input type="text" id="gv-cli-nome" placeholder="Nome do colecionador"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" id="gv-cli-wpp" placeholder="(44) 99999-9999"></div>
+      </div>
+    </div>
+
+    <div class="fg" style="margin-top:10px">
+      <label>Observações</label>
+      <input type="text" id="gv-obs" placeholder="Ex: Encomenda, entrega combinada, etc.">
+    </div>
+
+    <div id="gv-msg" style="display:none;margin-top:10px;padding:10px 14px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem"></div>
+
+    <div class="mf">
+      <button class="bto" onclick="closeGaleriaForm()">Cancelar</button>
+      <button id="gv-del" class="bto" style="color:#c00;border-color:#c00;display:none" onclick="deletarVendaGal()">🗑 Excluir</button>
+      <button class="btp" id="gv-btn" onclick="salvarVendaGal()">💾 Salvar venda</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── MODAL: IMPORTAR NF ────────────────────────────── -->
+<div class="mbg" id="m-nf">
+  <div class="modal" style="width:620px;max-height:92vh;overflow-y:auto">
+    <h2 style="margin-bottom:4px">Importar Nota Fiscal</h2>
+    <p class="mp">Anexe o PDF da NF para preenchimento automático, ou preencha manualmente.</p>
+
+    <!-- Upload PDF -->
+    <div id="nf-pdf-area" style="border:2px dashed var(--border);border-radius:4px;padding:20px;text-align:center;margin-bottom:14px;cursor:pointer;transition:all .15s;background:var(--cream)" onclick="document.getElementById('nf-pdf-input').click()" ondragover="event.preventDefault();this.style.borderColor='var(--terracotta)'" ondragleave="this.style.borderColor='var(--border)'" ondrop="handleNFDrop(event)">
+      <input type="file" id="nf-pdf-input" accept=".pdf" style="display:none" onchange="lerNFPDF(this.files[0])">
+      <div id="nf-pdf-icon" style="font-size:2rem;margin-bottom:6px">📄</div>
+      <div id="nf-pdf-label" style="font-family:'DM Mono',monospace;font-size:.65rem;color:#888">Clique ou arraste o PDF da NF aqui</div>
+      <div style="font-family:'DM Mono',monospace;font-size:.58rem;color:#bbb;margin-top:3px">A IA vai ler e preencher todos os produtos automaticamente</div>
+    </div>
+    <div id="nf-lendo" style="display:none;text-align:center;padding:14px;background:#F3F1F9;border:1px solid var(--tamires);border-radius:4px;margin-bottom:14px">
+      <div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--tamires)">✦ Lendo NF com IA…</div>
+      <div style="font-size:.6rem;color:#aaa;margin-top:4px">isso pode levar alguns segundos</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+      <div class="fg"><label>Fornecedor *</label><input type="text" id="nf-forn" placeholder="Ex: Corfix, Léo Madeiras…"></div>
+      <div class="fg"><label>Data da NF</label><input type="date" id="nf-data" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none"></div>
+      <div class="fg"><label>Nº da NF</label><input type="text" id="nf-num" placeholder="Ex: 001234"></div>
+      <div class="fg"><label>Frete (R$)</label><input type="number" id="nf-frete" value="0" min="0" step="0.01" oninput="recalcNF()"></div>
+      <div class="fg"><label>Impostos / taxas (R$)</label><input type="number" id="nf-imp" value="0" min="0" step="0.01" oninput="recalcNF()"></div>
+      <div class="fg" style="background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;color:#888;text-transform:uppercase;letter-spacing:.08em">Total NF</div>
+        <div id="nf-total-preview" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--terracotta)">R$ 0,00</div>
+      </div>
+    </div>
+
+    <!-- Itens da NF -->
+    <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+      <span>Itens da nota</span>
+      <button onclick="addItemNF()" class="bto" style="font-size:.58rem;padding:3px 10px">＋ Item</button>
+    </div>
+    <div id="nf-itens"></div>
+
+    <div style="background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:10px 14px;margin-top:10px;font-size:.72rem;color:#666">
+      O custo unitário real de cada produto será calculado automaticamente:<br>
+      <strong>Custo unit. = (valor item / qtd) + rateio proporcional do frete e impostos</strong>
+    </div>
+
+    <div id="nf-msg" style="display:none;margin-top:10px;padding:10px 14px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem"></div>
+    <div class="mf">
+      <button class="bto" onclick="closeNFForm()">Cancelar</button>
+      <button class="btp" id="nf-btn" onclick="salvarNF()">💾 Salvar NF e atualizar estoque</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: PRODUTO MANUAL / EDITAR ─────────────────── -->
+<div class="mbg" id="m-produto">
+  <div class="modal" style="width:580px">
+    <h2 style="margin-bottom:4px" id="m-prod-titulo">Novo Produto</h2>
+    <p class="mp">Cadastre um produto manualmente ou edite um existente.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg" style="grid-column:1/-1"><label>Nome do produto *</label><input type="text" id="pr-nome" placeholder="Ex: Tinta Guache Corfix 250ml"></div>
+      <div class="fg"><label>Categoria *</label>
+        <select id="pr-cat" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option value="">Selecione…</option>
+          <option value="material">Material de aula</option>
+          <option value="galeria">Galeria / loja</option>
+          <option value="embalagem">Embalagem</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+      <div class="fg"><label>Fornecedor</label><input type="text" id="pr-forn" placeholder="Corfix, Mercado Livre…"></div>
+      <div class="fg"><label>Quantidade em estoque</label><input type="number" id="pr-qtd" min="0" step="1" value="0"></div>
+      <div class="fg"><label>Estoque mínimo (alerta)</label><input type="number" id="pr-min" min="0" step="1" value="2"></div>
+      <div class="fg"><label>Custo unitário (R$) *</label><input type="number" id="pr-custo" min="0" step="0.01" oninput="sugerirPreco()"></div>
+      <div class="fg">
+        <label>Preço de venda (R$) <span id="pr-sug-label" style="color:var(--gold);font-size:.55rem"></span></label>
+        <input type="number" id="pr-preco" min="0" step="0.01" oninput="calcMargem()">
+      </div>
+      <div class="fg" style="background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-family:'DM Mono',monospace;font-size:.55rem;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Margem de lucro</div>
+        <div id="pr-margem" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--sage)">—</div>
+      </div>
+      <div class="fg"><label>Unidade</label>
+        <select id="pr-unid" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+          <option>un</option><option>ml</option><option>g</option><option>kg</option><option>folha</option><option>rolo</option><option>cx</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Sugestão de preço via IA -->
+    <div style="margin-top:12px;padding:12px 14px;background:#F3F1F9;border:1px solid var(--tamires);border-radius:3px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tamires);margin-bottom:6px">✦ Sugestão de preço (IA)</div>
+      <div id="pr-ia-result" style="font-size:.75rem;color:#555;line-height:1.5">Preencha o nome e custo do produto para gerar sugestão.</div>
+      <button onclick="buscarSugestaoIA()" class="bto" style="margin-top:8px;font-size:.6rem;padding:4px 12px;color:var(--tamires);border-color:var(--tamires)">✦ Consultar IA</button>
+    </div>
+
+    <div class="fg" style="margin-top:10px"><label>Observações</label><input type="text" id="pr-obs" placeholder="Tamanho, cor, referência…"></div>
+
+    <!-- Uso interno / Teste -->
+    <div style="margin-top:12px;padding:14px;background:#FFF8EE;border:1px solid var(--gold);border-radius:3px">
+      <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#7a5c00;margin-bottom:10px">
+        🧪 Uso interno / Teste
+        <span style="color:#aaa;font-weight:400;text-transform:none;letter-spacing:0;font-size:.58rem"> — não entra no estoque de venda, registrado como despesa de curadoria</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="fg">
+          <label>Qtd para uso interno</label>
+          <input type="number" id="pr-uso-qtd" min="0" step="1" value="0"
+            oninput="calcUsoCusto()"
+            style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:3px;font-family:'DM Mono',monospace;font-size:.75rem;background:white;outline:none">
+        </div>
+        <div class="fg" style="background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:'DM Mono',monospace;font-size:.55rem;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Despesa de curadoria</div>
+          <div id="pr-uso-custo" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold)">R$ 0,00</div>
+        </div>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:.58rem;color:#aaa;margin-top:6px">
+        O custo será descontado do estoque disponível para venda e registrado como despesa operacional.
+      </div>
+    </div>
+
+    <div id="pr-msg" style="display:none;margin-top:10px;padding:10px 14px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem"></div>
+    <div class="mf">
+      <button class="bto" onclick="closeProdutoForm()">Cancelar</button>
+      <button id="pr-del" class="bto" style="color:#c00;border-color:#c00;display:none" onclick="deletarProduto()">🗑 Excluir</button>
+      <button class="btp" id="pr-btn" onclick="salvarProduto()">💾 Salvar produto</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
